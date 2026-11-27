@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aban33525-oss.github.io/storm-chat/sitemap.xml
