@@ -801,6 +801,11 @@ button { cursor: pointer; }
     <div class="menu-text">پشتیبانی</div>
     <div class="menu-arrow">❮</div>
         </div>
+        <div class="menu-item" onclick="installApp()">
+    <div class="menu-icon" style="background: rgba(34, 197, 94, 0.2); color: #22c55e;">📥</div>
+    <div class="menu-text">دانلود نسخه برنامه</div>
+    <div class="menu-arrow">❮</div>
+        </div>
         <!-- گزینه پنل مدیریت از اینجا حذف شد -->
         <div class="menu-item" onclick="openReportModal()">
           <div class="menu-icon yellow">📢</div>
@@ -1728,5 +1733,27 @@ window.addEventListener('DOMContentLoaded', () => {
         if (event.target == modal) { modal.style.display = "none"; }
     }
 </script>
+  <script>
+    let deferredPrompt;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+
+    function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('User installed the app');
+                }
+                deferredPrompt = null;
+            });
+        } else {
+            alert("برای نصب برنامه، از منوی مرورگر گوشی خود (سه نقطه) گزینه 'Add to Home Screen' یا 'نصب برنامه' را انتخاب کنید.");
+        }
+    }
+  </script>
 </body>
 </html>
