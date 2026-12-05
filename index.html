@@ -1082,6 +1082,7 @@ async function doSignup() {
     if (error) { showModal('❌ خطا', 'خطا در ثبت‌نام: ' + error.message); return; }
     saveAccount({ username, password, display_name:name, avatar_url:avatarUrl });
     currentUser = data;
+    localStorage.setItem('savedUserSession', JSON.stringify(currentUser));
     avatarFile = null;
     enterApp();
   } catch(e) { showModal('❌ خطا', e.message); }
@@ -1096,6 +1097,7 @@ async function doLogin() {
     if (error || !data) { showModal('❌ خطا', 'نام کاربری یا رمز اشتباه است'); return; }
     if (data.is_banned) { showModal('🚫 مسدود', 'حساب شما مسدود شده است'); return; }
     currentUser = data;
+    localStorage.setItem('savedUserSession', JSON.stringify(currentUser));
     saveAccount({ username:data.username, password:data.password, display_name:data.display_name, avatar_url:data.avatar_url });
     enterApp();
   } catch(e) { showModal('❌ خطا', 'نام کاربری یا رمز اشتباه است'); }
@@ -1673,6 +1675,7 @@ function doLogout() {
   if (!confirm('از حساب خارج می‌شوی؟')) return;
   unsubscribeAll();
   currentUser = null;
+  localStorage.removeItem('savedUserSession');
   allUsersCache = []; allMessagesCache = []; allPvMessages = []; allSeenCache = [];
   document.getElementById('screen-pv').classList.remove('active');
   document.getElementById('screen-edit-profile').classList.remove('active');
@@ -1683,6 +1686,11 @@ function doLogout() {
 
 /* ============ INIT ============ */
 window.addEventListener('DOMContentLoaded', () => {
+  const savedUser = localStorage.getItem('savedUserSession');
+if (savedUser) {
+    currentUser = JSON.parse(savedUser);
+    enterApp();
+}
   renderSavedAccounts();
   buildEmojiPicker();
 
