@@ -1763,5 +1763,50 @@ if (savedUser) {
         }
     }
   </script>
+  <script>
+    window.addEventListener('load', () => {
+        // ۱. اگر قبلا با لوکال استوریج لاگین کرده، تبدیلش کن به کوکی
+        const localUser = localStorage.getItem('savedUserSession');
+        if (localUser && !document.cookie.includes('savedUserSession=')) {
+            const userData = JSON.parse(localUser);
+            document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(userData)) + "; max-age=31536000; path=/";
+        }
+
+        // ۲. چک کردن کوکی موقع باز شدن سایت (ورود خودکار)
+        const savedUserCookie = document.cookie.split('; ').find(row => row.startsWith('savedUserSession='));
+        if (savedUserCookie) {
+            const savedData = JSON.parse(decodeURIComponent(savedUserCookie.split('=')[1]));
+            if (typeof currentUser !== 'undefined' && !currentUser) {
+                currentUser = savedData;
+                if (typeof enterApp === 'function') enterApp();
+            }
+        }
+
+        // ۳. ذخیره کوکی موقع لاگین و ثبت‌نام
+        if (typeof doLogin === 'function') {
+            const originalLogin = doLogin;
+            doLogin = async function() {
+                await originalLogin();
+                if (currentUser) document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(currentUser)) + "; max-age=31536000; path=/";
+            };
+        }
+        if (typeof doSignup === 'function') {
+            const originalSignup = doSignup;
+            doSignup = async function() {
+                await originalSignup();
+                if (currentUser) document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(currentUser)) + "; max-age=31536000; path=/";
+            };
+        }
+
+        // ۴. پاک کردن کوکی موقع خروج
+        if (typeof doLogout === 'function') {
+            const originalLogout = doLogout;
+            doLogout = function() {
+                originalLogout();
+                document.cookie = "savedUserSession=; max-age=0; path=/";
+            };
+        }
+    });
+  </script>
 </body>
 </html>
