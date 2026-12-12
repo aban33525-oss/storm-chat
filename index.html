@@ -648,6 +648,12 @@ button { cursor: pointer; }
         <input type="password" id="login-password" placeholder="••••••••" dir="ltr">
       </div>
       <button class="btn-primary" onclick="doLogin()">ورود به شاهکار چت</button>
+      <div id="bazaar-download-box" style="margin-top: 15px; width: 100%; display: none;">
+    <a href="https://cafebazaar.ir/app/com.mmd.chatplus" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #22c55e; text-decoration: none; padding: 14px; border-radius: 12px; font-family: 'Vazirmatn', sans-serif; font-weight: bold; font-size: 15px; width: 100%; box-sizing: border-box; transition: all 0.3s;">
+        <span>📥</span>
+        <span>دانلود نسخه رسمی از کافه‌بازار</span>
+    </a>
+</div>
       <div class="saved-accounts" id="saved-accounts"></div>
     </div>
 
@@ -1809,5 +1815,15 @@ if (savedUser) {
         }
     });
   </script>
+  <script>
+    // این کد جادویی بررسی می‌کنه که کاربر توی برنامه هست یا توی مرورگر
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        // اگر توی برنامه بود: دکمه رو مخفی کن
+        document.getElementById('bazaar-download-box').style.display = 'none';
+    } else {
+        // اگر توی مرورگر (گوگل) بود: دکمه رو نشون بده
+        document.getElementById('bazaar-download-box').style.display = 'block';
+    }
+</script>
 </body>
 </html>
