@@ -1816,14 +1816,34 @@ if (savedUser) {
     });
   </script>
   <script>
-    // این کد جادویی بررسی می‌کنه که کاربر توی برنامه هست یا توی مرورگر
-    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-        // اگر توی برنامه بود: دکمه رو مخفی کن
-        document.getElementById('bazaar-download-box').style.display = 'none';
-    } else {
-        // اگر توی مرورگر (گوگل) بود: دکمه رو نشون بده
-        document.getElementById('bazaar-download-box').style.display = 'block';
+    function checkIfApp() {
+        // ۱. چک کردن حالت استاندارد اپلیکیشن (PWA)
+        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+            return true;
+        }
+        // ۲. چک کردن اینکه آیا توی وب‌ویو اندروید (اپلیکیشن) هست یا نه
+        if (navigator.userAgent.includes('wv') || navigator.userAgent.includes('WebToApk') || navigator.userAgent.includes('AppMint')) {
+            return true;
+        }
+        // ۳. چک کردن وجود آبجکت‌های مخصوص برنامه‌سازها
+        if (typeof window.AppMint !== 'undefined' || typeof window.WebToApk !== 'undefined') {
+            return true;
+        }
+        return false;
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const downloadBox = document.getElementById('bazaar-download-box');
+        if (downloadBox) {
+            if (checkIfApp()) {
+                // اگر توی برنامه بود، مخفی کن
+                downloadBox.style.display = 'none';
+            } else {
+                // اگر توی مرورگر بود، نشون بده
+                downloadBox.style.display = 'block';
+            }
+        }
+    });
 </script>
 </body>
 </html>
