@@ -1816,34 +1816,25 @@ if (savedUser) {
     });
   </script>
   <script>
-    function checkIfApp() {
-        // ۱. چک کردن حالت استاندارد اپلیکیشن (PWA)
-        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-            return true;
-        }
-        // ۲. چک کردن اینکه آیا توی وب‌ویو اندروید (اپلیکیشن) هست یا نه
-        if (navigator.userAgent.includes('wv') || navigator.userAgent.includes('WebToApk') || navigator.userAgent.includes('AppMint')) {
-            return true;
-        }
-        // ۳. چک کردن وجود آبجکت‌های مخصوص برنامه‌سازها
-        if (typeof window.AppMint !== 'undefined' || typeof window.WebToApk !== 'undefined') {
-            return true;
-        }
-        return false;
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
+    // اجرای فوری کد بدون نیاز به منتظر موندن
+    (function() {
         const downloadBox = document.getElementById('bazaar-download-box');
-        if (downloadBox) {
-            if (checkIfApp()) {
-                // اگر توی برنامه بود، مخفی کن
-                downloadBox.style.display = 'none';
-            } else {
-                // اگر توی مرورگر بود، نشون بده
-                downloadBox.style.display = 'block';
-            }
+        if (!downloadBox) return;
+
+        const ua = navigator.userAgent.toLowerCase();
+        // چک کردن اینکه آیا کاربر داخل برنامه (وب‌ویو) هست یا نه
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const isWebView = ua.includes('wv') || ua.includes('webtoapk') || ua.includes('appmint');
+        const isAppMint = typeof window.AppMint !== 'undefined';
+
+        if (isStandalone || isWebView || isAppMint) {
+            // اگر داخل برنامه بود: دکمه رو مخفی کن
+            downloadBox.style.display = 'none';
+        } else {
+            // اگر داخل مرورگر (گوگل) بود: دکمه رو نشون بده
+            downloadBox.style.display = 'block';
         }
-    });
+    })();
 </script>
 </body>
 </html>
