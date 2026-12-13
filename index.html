@@ -1836,5 +1836,33 @@ if (savedUser) {
         }
     })();
 </script>
+  <script>
+    window.addEventListener('load', () => {
+        // ۱. بازنویسی تابع ذخیره اکانت
+        window.saveAccount = function(username, password, display_name, avatar_url) {
+            let accounts = window.getSavedAccounts ? window.getSavedAccounts() : [];
+            accounts = accounts.filter(a => a.username !== username);
+            accounts.push({ username, password, display_name, avatar_url });
+            // ذخیره در کوکی به جای لوکال استوریج
+            document.cookie = "savedAccounts=" + encodeURIComponent(JSON.stringify(accounts)) + "; max-age=31536000; path=/";
+        };
+
+        // ۲. بازنویسی تابع خواندن اکانت‌ها
+        window.getSavedAccounts = function() {
+            const cookieValue = document.cookie.split('; ').find(row => row.startsWith('savedAccounts='));
+            if (cookieValue) {
+                try {
+                    return JSON.parse(decodeURIComponent(cookieValue.split('=')[1]));
+                } catch(e) { return []; }
+            }
+            return [];
+        };
+
+        // ۳. رندر کردن دوباره لیست اکانت‌ها موقع باز شدن سایت
+        if (typeof renderSavedAccounts === 'function') {
+            renderSavedAccounts();
+        }
+    });
+</script>
 </body>
 </html>
