@@ -2,1863 +2,564 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="google-site-verification" content="BiOl0xfTR7bp8QzGzOdU1WXhQVSVuTOlnehd2_HW5_g" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="manifest" href="manifest.json">
-<title>شاهکار چت | چت آنلاین، دوست یابی و گفتگوی ناشناس</title>
-<meta name="description" content="شاهکار چت، بهترین برنامه چت آنلاین و دوست یابی. با ورود سریع، بدون نیاز به شماره، با دوستان خود گفتگو کنید. محیطی امن و سریع برای چت." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f1a">
+<title>نور | قرآن کریم، تسبیح دیجیتال و اوقات شرعی</title>
+<meta name="description" content="نور؛ همراه معنوی شما با قرآن کریم (متن عربی و ترجمه فارسی با صوت)، تسبیح دیجیتال با آمار روزانه، اوقات شرعی دقیق بیش از ۲۸۰ شهر ایران و قبله‌نما. رایگان و بدون تبلیغات." />
+<meta name="keywords" content="قرآن, قرآن کریم, تسبیح دیجیتال, اوقات شرعی, قبله نما, اذان, نور, ترجمه قرآن, آیه روز, حدیث روز" />
+<meta name="author" content="نور" />
+<link rel="canonical" href="https://aban33525-oss.github.io/storm-chat/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="نور | قرآن کریم، تسبیح دیجیتال و اوقات شرعی" />
+<meta property="og:description" content="همراه معنوی شما: قرآن با صوت و ترجمه، تسبیح دیجیتال، اوقات شرعی و قبله‌نما." />
+<meta property="og:url" content="https://aban33525-oss.github.io/storm-chat/" />
+<meta property="og:locale" content="fa_IR" />
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "نور",
+  "alternateName": "Noor",
+  "description": "اپلیکیشن مذهبی شامل قرآن کریم با صوت و ترجمه، تسبیح دیجیتال، اوقات شرعی و قبله‌نما",
+  "operatingSystem": "ANDROID",
+  "applicationCategory": "LifestyleApplication",
+  "inLanguage": "fa-IR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IRR" },
+  "downloadUrl": "https://cafebazaar.ir/app/com.noor.quran"
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "4eaea447-492a-4f9b-bcb6-15f0d89c5a49",
-    });
-  });
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --bg: #0a0a1f;
-  --bg-2: #12122e;
-  --bg-3: #1a1a3e;
-  --card: #16162e;
-  --card-2: #1e1e3f;
-  --border: #2a2a52;
-  --primary: #7c5cff;
-  --primary-2: #9b7dff;
-  --primary-glow: rgba(124, 92, 255, 0.4);
-  --accent: #4f8cff;
-  --green: #22c55e;
-  --yellow: #eab308;
-  --red: #ef4444;
-  --text: #ffffff;
-  --text-2: #b8b8d8;
-  --text-3: #7a7a9e;
-  --mine: linear-gradient(135deg, #7c5cff 0%, #5c3dff 100%);
-  --other: #1e1e3f;
-  --radius: 16px;
-  --radius-sm: 10px;
+:root{
+  --bg:#0a0f1a; --bg2:#0f1626;
+  --card:rgba(20,30,48,.65);
+  --border:rgba(16,185,129,.28);
+  --border-gold:rgba(245,158,11,.35);
+  --emerald:#10b981; --emerald2:#34d399;
+  --gold:#f59e0b; --gold2:#fbbf24;
+  --cyan:#22d3ee;
+  --text:#e8f5ee; --text2:#94a3b8; --text3:#64748b;
+  --glow:rgba(16,185,129,.5);
+  --glow-gold:rgba(245,158,11,.5);
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html, body {
-  font-family: 'Vazirmatn', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-  direction: rtl;
-}
-body {
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Vazirmatn',system-ui,sans-serif;
   background:
-    radial-gradient(ellipse at top right, rgba(124,92,255,0.15), transparent 50%),
-    radial-gradient(ellipse at bottom left, rgba(79,140,255,0.12), transparent 50%),
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 1px, transparent 1px),
-    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.04) 1px, transparent 1px),
-    radial-gradient(circle at 40% 60%, rgba(255,255,255,0.03) 1px, transparent 1px),
-    var(--bg);
-  background-size: auto, auto, 200px 200px, 300px 300px, 250px 250px, auto;
-  background-attachment: fixed;
+    radial-gradient(ellipse 80% 50% at 50% -10%,rgba(16,185,129,.25),transparent 60%),
+    radial-gradient(ellipse 60% 40% at 10% 100%,rgba(245,158,11,.12),transparent 55%),
+    radial-gradient(ellipse 60% 40% at 90% 100%,rgba(34,211,238,.1),transparent 55%),
+    linear-gradient(180deg,#0a0f1a 0%,#0f1626 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  line-height:1.9;
+  overflow-x:hidden;
+  direction:rtl;
 }
-button, input, textarea { font-family: inherit; color: inherit; outline: none; border: none; background: none; }
-button { cursor: pointer; }
-.hidden { display: none !important; }
-.muted { color: var(--text-3); font-size: 0.85em; }
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg fill='%2310b981' fill-opacity='0.035'%3E%3Cpath d='M35 0l35 35-35 35L0 35z'/%3E%3C/g%3E%3C/svg%3E");
+}
+a{text-decoration:none;color:inherit;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+/* ===== Header ===== */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,15,26,.78);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;max-width:1100px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;}
+.brand .logo{font-size:26px;filter:drop-shadow(0 0 12px var(--glow-gold));}
+.brand .name{background:linear-gradient(135deg,#fff 0%,var(--emerald2) 45%,var(--gold2) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:22px;font-weight:900;}
+.brand small{display:block;font-size:10px;color:var(--text2);font-weight:500;margin-top:-4px;}
+.top-dl{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 18px;border-radius:100px;
+  background:linear-gradient(135deg,var(--gold),#d97706);
+  color:#fff;font-weight:800;font-size:13px;
+  box-shadow:0 6px 20px var(--glow-gold);
+  transition:transform .15s;
+  white-space:nowrap;
+}
+.top-dl:active{transform:scale(.96);}
 
-#screen-auth {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+/* ===== Hero ===== */
+.hero{padding:44px 0 30px;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;}
+.bismillah{
+  font-family:'Amiri',serif;font-size:clamp(22px,3vw,30px);
+  color:var(--gold2);font-weight:700;margin-bottom:10px;
+  text-shadow:0 0 25px var(--glow-gold);line-height:1.7;
 }
-.auth-box {
-  width: 100%;
-  max-width: 420px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 32px 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 80px rgba(124,92,255,0.08);
+.hero h1{
+  font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.3;margin-bottom:8px;
+  background:linear-gradient(135deg,#fff 0%,var(--emerald2) 45%,var(--gold2) 95%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.auth-logo {
-  text-align: center;
-  margin-bottom: 24px;
+.hero .tagline{font-size:16px;color:var(--emerald2);font-weight:700;margin-bottom:14px;}
+.hero .desc{font-size:14.5px;color:var(--text2);line-height:2.1;margin-bottom:24px;max-width:520px;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+.btn-gold{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 28px;border-radius:16px;
+  background:linear-gradient(135deg,var(--gold),#d97706);
+  color:#fff;font-weight:900;font-size:15px;
+  box-shadow:0 10px 30px var(--glow-gold);
+  transition:transform .15s;
 }
-.auth-logo-icon {
-  width: 72px;
-  height: 72px;
-  margin: 0 auto 12px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  border-radius: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36px;
-  box-shadow: 0 8px 32px var(--primary-glow);
+.btn-gold:active{transform:scale(.97);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:15px 24px;border-radius:16px;
+  background:rgba(16,185,129,.08);
+  border:1.5px solid var(--border);
+  color:var(--emerald2);font-weight:800;font-size:14px;
+  transition:all .2s;
 }
-.auth-logo h1 {
-  font-size: 26px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #fff, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 4px;
+.btn-outline:active{transform:scale(.97);background:rgba(16,185,129,.15);}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.pill{
+  font-size:11px;font-weight:700;color:var(--text2);
+  padding:5px 12px;border-radius:100px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
 }
-.auth-logo p { color: var(--text-3); font-size: 13px; }
-.auth-tabs {
-  display: flex;
-  background: var(--bg-3);
-  border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 20px;
-}
-.auth-tabs button {
-  flex: 1;
-  padding: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-3);
-  border-radius: 9px;
-  transition: all 0.2s;
-}
-.auth-tabs button.active {
-  background: var(--primary);
-  color: #fff;
-  box-shadow: 0 4px 12px var(--primary-glow);
-}
-.form-group { margin-bottom: 14px; }
-.form-group label {
-  display: block;
-  font-size: 12px;
-  color: var(--text-2);
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-.form-group input, .form-group textarea {
-  width: 100%;
-  padding: 12px 14px;
-  background: var(--bg-3);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 14px;
-  color: var(--text);
-  transition: border-color 0.2s;
-}
-.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
-.form-group textarea { resize: none; min-height: 70px; }
-.avatar-upload { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.avatar-preview {
-  width: 64px; height: 64px; border-radius: 50%; background: var(--bg-3);
-  border: 2px dashed var(--border); display: flex; align-items: center;
-  justify-content: center; font-size: 22px; color: var(--text-3);
-  background-size: cover; background-position: center; cursor: pointer; flex-shrink: 0;
-}
-.avatar-upload-btn {
-  flex: 1; padding: 10px; background: var(--bg-3); border: 1px solid var(--border);
-  border-radius: 10px; font-size: 13px; color: var(--text-2); text-align: center;
-}
-.terms-row {
-  display: flex; align-items: center; gap: 8px; margin: 16px 0;
-  font-size: 13px; color: var(--text-2); cursor: pointer;
-}
-.terms-row input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
-.btn-primary {
-  width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff; border-radius: 12px; font-size: 15px; font-weight: 700;
-  box-shadow: 0 6px 20px var(--primary-glow); transition: transform 0.15s;
-}
-.btn-primary:active { transform: scale(0.97); }
-.btn-secondary {
-  width: 100%; padding: 12px; background: var(--bg-3); border: 1px solid var(--border);
-  border-radius: 12px; font-size: 14px; color: var(--text-2); margin-top: 10px;
-}
-.saved-accounts { display: flex; gap: 10px; overflow-x: auto; padding: 6px 0 12px; margin-top: 8px; }
-.saved-acc {
-  position: relative; min-width: 78px; padding: 10px 6px; background: var(--bg-3);
-  border: 1px solid var(--border); border-radius: 12px; text-align: center;
-  cursor: pointer; flex-shrink: 0; transition: border-color 0.2s;
-}
-.saved-acc:hover { border-color: var(--primary); }
-.saved-acc-avatar {
-  width: 40px; height: 40px; margin: 0 auto 6px;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 16px; font-weight: 700; color: #fff;
-}
-.saved-acc-name { font-size: 11px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.saved-acc-remove {
-  position: absolute; top: -4px; left: -4px; width: 20px; height: 20px;
-  background: var(--red); color: #fff; border-radius: 50%; font-size: 13px;
-  line-height: 1; display: flex; align-items: center; justify-content: center;
-}/* ============ MAIN APP ============ */
-#app { min-height: 100vh; padding-bottom: 80px; }
+.pill b{color:var(--emerald2);}
 
-.app-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(10,10,31,0.85); backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
-  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+/* ===== Phone Mockup ===== */
+.mockup-wrap{position:relative;width:270px;height:540px;margin:0 auto;}
+.phone{
+  position:absolute;inset:0;
+  border-radius:42px;
+  background:linear-gradient(180deg,#131c2b,#0a0f1a);
+  border:2px solid rgba(16,185,129,.4);
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 60px rgba(16,185,129,.18);
+  padding:10px;
 }
-.app-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; }
-.app-logo-icon {
-  width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--accent));
-  border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  font-size: 20px; box-shadow: 0 4px 16px var(--primary-glow);
+.phone-screen{
+  width:100%;height:100%;border-radius:33px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%,rgba(16,185,129,.22),transparent 60%),
+    linear-gradient(180deg,#0a0f1a,#0f1626);
+  border:1px solid rgba(255,255,255,.06);
+  display:flex;flex-direction:column;padding:14px 12px;
 }
-.app-logo-text {
-  background: linear-gradient(135deg, #fff, #a78bfa);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+.p-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.p-title{font-weight:900;font-size:14px;background:linear-gradient(135deg,#fff,var(--emerald2),var(--gold2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.p-coin{font-size:10px;color:var(--gold2);background:rgba(245,158,11,.12);border:1px solid var(--border-gold);padding:3px 9px;border-radius:100px;font-weight:700;}
+.p-bism{font-family:'Amiri',serif;color:var(--gold2);text-align:center;font-size:14px;font-weight:700;margin-bottom:8px;}
+.p-ayah{
+  background:linear-gradient(135deg,rgba(245,158,11,.16),rgba(16,185,129,.1));
+  border:1px solid var(--border-gold);border-radius:14px;padding:10px;margin-bottom:10px;
 }
-.header-actions { display: flex; gap: 8px; }
-.icon-btn {
-  width: 40px; height: 40px; background: var(--bg-3); border: 1px solid var(--border);
-  border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  font-size: 18px; transition: all 0.2s;
+.p-ayah .ar{font-family:'Amiri',serif;font-size:13px;color:#fff;text-align:center;line-height:1.9;font-weight:700;margin-bottom:6px;}
+.p-ayah .tr{font-size:9px;color:var(--text2);text-align:center;line-height:1.8;}
+.p-ayah .rf{font-size:8px;color:var(--gold2);text-align:center;font-weight:700;margin-top:4px;}
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;}
+.p-tile{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;padding:8px 4px;text-align:center;
 }
-.icon-btn:active { transform: scale(0.92); }
+.p-tile .ic{font-size:17px;display:block;margin-bottom:2px;}
+.p-tile .lb{font-size:8.5px;color:var(--text2);font-weight:600;}
+.p-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:auto;}
+.p-stat{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:6px 2px;text-align:center;}
+.p-stat b{display:block;color:var(--gold2);font-size:13px;font-weight:900;}
+.p-stat span{font-size:7.5px;color:var(--text2);}
 
-.banned-banner {
-  background: linear-gradient(135deg, #7f1d1d, #991b1b); color: #fff;
-  padding: 12px 16px; text-align: center; font-size: 13px; font-weight: 600;
-  border-bottom: 1px solid #dc2626;
+/* floating cards */
+.float-card{
+  position:absolute;z-index:3;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(16,22,36,.92);
+  border:1px solid var(--border-gold);
+  border-radius:16px;padding:9px 13px;
+  box-shadow:0 12px 30px rgba(0,0,0,.55);
+  backdrop-filter:blur(10px);
+  font-size:11px;font-weight:700;
+  animation:floaty 4s ease-in-out infinite;
 }
+.float-card .ic{font-size:19px;}
+.float-card small{display:block;font-size:9px;color:var(--text2);font-weight:500;}
+.float-card b{color:var(--gold2);font-size:14px;}
+.f1{top:46px;left:-22px;}
+.f2{bottom:96px;right:-22px;border-color:var(--border);animation-delay:1.5s;}
+.f2 b{color:var(--emerald2);}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-/* ============ BOTTOM NAV ============ */
-.bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-  background: rgba(18,18,46,0.95); backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border);
-  display: flex; padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+/* ===== Sections ===== */
+section{padding:38px 0;}
+.sec-head{text-align:center;margin-bottom:28px;}
+.sec-head .kicker{
+  display:inline-block;font-size:11px;font-weight:800;color:var(--emerald2);
+  background:rgba(16,185,129,.1);border:1px solid var(--border);
+  padding:5px 14px;border-radius:100px;margin-bottom:10px;letter-spacing:.5px;
 }
-.bottom-nav button {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 8px; color: var(--text-3); font-size: 11px; font-weight: 600;
-  transition: color 0.2s; position: relative;
+.sec-head h2{
+  font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.5;
+  background:linear-gradient(135deg,#fff 0%,var(--emerald2) 55%,var(--gold2) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.bottom-nav button.active { color: var(--primary-2); }
-.bottom-nav button.active .nav-icon {
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff; box-shadow: 0 4px 14px var(--primary-glow);
-}
-.nav-icon {
-  width: 40px; height: 34px; border-radius: 10px; display: flex;
-  align-items: center; justify-content: center; font-size: 19px; transition: all 0.2s;
-}
+.sec-head p{color:var(--text2);font-size:13.5px;max-width:560px;margin:8px auto 0;line-height:2;}
 
-/* ============ CHAT TAB (2 columns) ============ */
-#tab-chat { display: grid; grid-template-columns: 1fr; min-height: calc(100vh - 70px); }
-@media (min-width: 900px) {
-  #tab-chat { grid-template-columns: 320px 1fr; }
-  .online-sidebar { display: flex !important; }
+/* Features grid */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.feat{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;padding:22px 18px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .2s,border-color .2s;
 }
+.feat:hover{transform:translateY(-4px);border-color:rgba(245,158,11,.45);}
+.feat .ic{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(16,185,129,.25),rgba(245,158,11,.2));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:14px;
+}
+.feat h3{font-size:15.5px;font-weight:900;margin-bottom:6px;}
+.feat p{font-size:12.8px;color:var(--text2);line-height:1.95;}
 
-.online-sidebar {
-  display: none; flex-direction: column; background: var(--card);
-  border-left: 1px solid var(--border); max-height: calc(100vh - 70px);
-  position: sticky; top: 70px;
+/* Highlight strip */
+.strip{
+  background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(16,185,129,.1));
+  border:1.5px solid var(--border-gold);
+  border-radius:24px;padding:24px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
 }
-.sidebar-header {
-  padding: 16px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
+.strip .txt{flex:1;min-width:240px;}
+.strip h3{font-size:18px;font-weight:900;margin-bottom:6px;}
+.strip p{font-size:13px;color:var(--text2);line-height:2;}
+.strip .ar{
+  font-family:'Amiri',serif;font-size:clamp(18px,2.6vw,24px);
+  color:var(--gold2);font-weight:700;text-align:center;line-height:1.9;
+  text-shadow:0 0 20px var(--glow-gold);
 }
-.sidebar-header h3 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.online-badge {
-  background: var(--green); color: #fff; font-size: 11px; font-weight: 700;
-  padding: 2px 8px; border-radius: 10px;
-}
-.sidebar-users { flex: 1; overflow-y: auto; padding: 8px; }
-.sidebar-user {
-  display: flex; align-items: center; gap: 10px; padding: 10px;
-  border-radius: 12px; cursor: pointer; transition: background 0.2s;
-}
-.sidebar-user:hover { background: var(--bg-3); }
-.sidebar-user-avatar {
-  width: 42px; height: 42px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center; font-weight: 700;
-  font-size: 16px; color: #fff; background-size: cover; background-position: center;
-  flex-shrink: 0; position: relative;
-}
-.online-dot {
-  position: absolute; bottom: 0; right: 0; width: 12px; height: 12px;
-  background: var(--green); border: 2px solid var(--card); border-radius: 50%;
-}
-.sidebar-user-info { flex: 1; min-width: 0; }
-.sidebar-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sidebar-user-status { font-size: 11px; color: var(--green); }
-.sidebar-user-status.off { color: var(--yellow); }
-.pv-btn {
-  padding: 6px 12px; background: linear-gradient(135deg, var(--primary), var(--primary-2));
-  color: #fff; border-radius: 8px; font-size: 11px; font-weight: 600; white-space: nowrap;
-}
-.sidebar-footer { padding: 12px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text-3); }
+.strip .ar small{display:block;font-family:'Vazirmatn',sans-serif;font-size:11px;color:var(--text2);font-weight:500;margin-top:6px;text-shadow:none;}
 
-/* ============ CHAT AREA ============ */
-.chat-area { display: flex; flex-direction: column; height: calc(100vh - 70px - 80px); }
-.chat-header {
-  padding: 12px 16px; border-bottom: 1px solid var(--border);
-  background: var(--card); display: flex; align-items: center; gap: 12px;
+/* Steps / Why */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.why{
+  display:flex;gap:14px;align-items:flex-start;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:18px;
 }
-.chat-header-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; font-weight: 700; color: #fff; position: relative;
+.why .num{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--emerald),#059669);
+  color:#fff;font-weight:900;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px var(--glow);
 }
-.chat-header-info { flex: 1; }
-.chat-header-name { font-size: 15px; font-weight: 700; }
-.chat-header-sub { font-size: 12px; color: var(--green); }
+.why h4{font-size:14.5px;font-weight:800;margin-bottom:4px;}
+.why p{font-size:12.5px;color:var(--text2);line-height:1.9;}
 
-.messages-container {
-  flex: 1; overflow-y: auto; padding: 16px;
-  display: flex; flex-direction: column; gap: 10px;
+/* ===== Download CTA ===== */
+.cta{
+  background:
+    radial-gradient(ellipse 90% 120% at 50% 0%,rgba(245,158,11,.22),transparent 60%),
+    radial-gradient(ellipse 70% 100% at 50% 100%,rgba(16,185,129,.2),transparent 60%),
+    #0f1626;
+  border:1.5px solid var(--border-gold);
+  border-radius:28px;
+  padding:36px 24px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  margin-bottom:20px;
 }
-.empty-state { text-align: center; padding: 40px 20px; color: var(--text-3); font-size: 14px; }
+.cta .ico{font-size:52px;margin-bottom:10px;display:block;filter:drop-shadow(0 0 20px var(--glow-gold));}
+.cta h2{
+  font-size:clamp(22px,3.4vw,30px);font-weight:900;margin-bottom:10px;
+  background:linear-gradient(135deg,#fff,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cta p{color:var(--text2);font-size:14px;max-width:520px;margin:0 auto 22px;line-height:2;}
+.cta .btn-gold{padding:17px 40px;font-size:16px;}
+.cta .sub{margin-top:14px;font-size:12px;color:var(--text3);}
+.cta .sub a{color:var(--emerald2);border-bottom:1px dashed rgba(52,211,153,.5);padding-bottom:1px;}
 
-.msg-row {
-  display: flex; gap: 8px; align-items: flex-end; max-width: 80%;
-  animation: msgIn 0.25s ease-out;
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  margin-top:20px;padding:26px 0 34px;
+  text-align:center;
+  color:var(--text2);font-size:12px;
 }
-@keyframes msgIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.msg-row.mine { align-self: flex-start; flex-direction: row-reverse; margin-left: auto; }
-.msg-avatar {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
-  background-size: cover; background-position: center;
-}
-.msg-bubble {
-  background: var(--other); border: 1px solid var(--border);
-  padding: 10px 14px; border-radius: 16px 16px 16px 4px;
-  position: relative; max-width: 100%; word-wrap: break-word;
-}
-.msg-bubble.mine {
-  background: var(--mine); border: none;
-  border-radius: 16px 16px 4px 16px;
-  box-shadow: 0 4px 14px rgba(124,92,255,0.3);
-}
-.msg-sender {
-  font-size: 12px; font-weight: 700; color: var(--primary-2);
-  margin-bottom: 4px; display: flex; align-items: center; gap: 4px;
-}
-.verified-badge {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 14px; height: 14px; background: var(--accent); color: #fff;
-  border-radius: 50%; font-size: 9px; font-weight: 700;
-}
-.msg-text { font-size: 14px; line-height: 1.6; color: #fff; }
-.msg-image {
-  max-width: 220px; border-radius: 12px; margin-top: 6px;
-  cursor: pointer; display: block;
-}
-.msg-meta {
-  display: flex; align-items: center; justify-content: flex-end;
-  gap: 6px; margin-top: 4px; font-size: 10px; color: rgba(255,255,255,0.6);
-}
-.msg-bubble.mine .msg-meta { color: rgba(255,255,255,0.75); }
-.msg-seen { font-size: 12px; }
-.reply-preview {
-  background: rgba(0,0,0,0.2); border-right: 3px solid var(--primary-2);
-  padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 12px;
-}
-.reply-name { font-weight: 700; color: var(--primary-2); margin-bottom: 2px; }
-.reply-text { color: rgba(255,255,255,0.7); }
-.msg-actions {
-  position: absolute; top: -30px; opacity: 0; display: flex; gap: 4px;
-  transition: opacity 0.2s; pointer-events: none;
-}
-.msg-row:hover .msg-actions { opacity: 1; pointer-events: auto; }
-.msg-row.mine .msg-actions { left: 0; }
-.msg-row:not(.mine) .msg-actions { right: 0; }
-.msg-action {
-  width: 26px; height: 26px; background: var(--card-2); border: 1px solid var(--border);
-  border-radius: 8px; font-size: 12px; display: flex; align-items: center; justify-content: center;
-}
+footer .f-brand{font-weight:900;color:var(--gold2);margin-bottom:6px;font-size:14px;}
+footer .f-links{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+footer .f-links a{color:var(--emerald2);font-weight:700;}
+footer .f-links a:hover{text-decoration:underline;}
 
-/* ============ INPUT AREA ============ */
-.chat-input-area {
-  padding: 10px 12px; background: rgba(18,18,46,0.95); backdrop-filter: blur(20px);
-  border-top: 1px solid var(--border); display: flex; gap: 8px; align-items: center;
+/* ===== Responsive ===== */
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:28px;text-align:center;}
+  .hero .desc{margin-left:auto;margin-right:auto;}
+  .hero-btns,.hero-badges{justify-content:center;}
+  .feat-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .strip{text-align:center;justify-content:center;}
+  .strip .txt{text-align:center;}
 }
-.chat-input {
-  flex: 1; padding: 12px 16px; background: var(--bg-3);
-  border: 1px solid var(--border); border-radius: 24px;
-  font-size: 14px; color: var(--text);
-}
-.chat-input:focus { border-color: var(--primary); }
-.send-btn {
-  width: 44px; height: 44px; background: linear-gradient(135deg, var(--primary), var(--accent));
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 18px; color: #fff; box-shadow: 0 4px 14px var(--primary-glow);
-  transition: transform 0.15s; flex-shrink: 0;
-}
-.send-btn:active { transform: scale(0.9); }
-.attach-btn {
-  width: 40px; height: 40px; background: var(--bg-3); border: 1px solid var(--border);
-  border-radius: 50%; display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.reply-bar, .img-preview-bar {
-  display: none; align-items: center; gap: 10px; padding: 8px 12px;
-  background: var(--card-2); border-top: 1px solid var(--border);
-}
-.reply-bar.active, .img-preview-bar.active { display: flex; }
-.reply-bar-body { flex: 1; min-width: 0; }
-.reply-bar-name { font-size: 12px; font-weight: 700; color: var(--primary-2); }
-.reply-bar-text { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.img-preview-thumb {
-  width: 40px; height: 40px; border-radius: 8px;
-  background: var(--bg-3) center/cover; border: 1px solid var(--border);
-}
-.close-btn {
-  width: 28px; height: 28px; background: var(--bg-3); border-radius: 50%;
-  font-size: 16px; color: var(--text-2); display: flex; align-items: center; justify-content: center;
-}/* ============ USERS SCREEN ============ */
-.screen {
-  position: fixed; inset: 0; background: var(--bg); z-index: 200;
-  overflow-y: auto; transform: translateX(-100%); transition: transform 0.3s ease;
-}
-.screen.active { transform: translateX(0); }
-.screen-header {
-  position: sticky; top: 0; z-index: 10; background: rgba(10,10,31,0.9);
-  backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
-  padding: 14px 16px; display: flex; align-items: center; gap: 12px;
-}
-.back-btn {
-  width: 38px; height: 38px; background: var(--bg-3); border: 1px solid var(--border);
-  border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px;
-}
-.screen-title { font-size: 17px; font-weight: 700; flex: 1; }
-.screen-body { padding: 16px; }
-
-.search-box { position: relative; margin-bottom: 14px; }
-.search-box input {
-  width: 100%; padding: 12px 44px 12px 16px; background: var(--card);
-  border: 1px solid var(--border); border-radius: 12px; font-size: 14px;
-}
-.search-box input:focus { border-color: var(--primary); }
-.search-box::before {
-  content: '🔍'; position: absolute; right: 16px; top: 50%;
-  transform: translateY(-50%); font-size: 15px; pointer-events: none;
-}
-
-.users-list { display: flex; flex-direction: column; gap: 8px; }
-.user-row {
-  display: flex; align-items: center; gap: 12px; padding: 12px;
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 14px; cursor: pointer; transition: all 0.2s;
-}
-.user-row:hover { border-color: var(--primary); transform: translateX(-2px); }
-.user-avatar {
-  width: 48px; height: 48px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; font-weight: 700; color: #fff;
-  background-size: cover; background-position: center;
-  flex-shrink: 0; position: relative;
-}
-.user-info { flex: 1; min-width: 0; }
-.user-name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
-.user-sub { font-size: 12px; color: var(--text-3); }
-.user-arrow { color: var(--text-3); font-size: 22px; }
-
-/* ============ PROFILE ============ */
-.profile-top {
-  text-align: center; padding: 20px 16px 16px;
-  background: linear-gradient(180deg, rgba(124,92,255,0.15), transparent);
-  border-radius: 0 0 24px 24px;
-}
-.profile-big-avatar {
-  width: 100px; height: 100px; margin: 0 auto 12px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 40px; font-weight: 800; color: #fff;
-  background-size: cover; background-position: center;
-  border: 3px solid var(--primary);
-  box-shadow: 0 0 0 6px rgba(124,92,255,0.15), 0 12px 40px var(--primary-glow);
-}
-.profile-name-big {
-  font-size: 22px; font-weight: 800; display: flex;
-  align-items: center; justify-content: center; gap: 8px; margin-bottom: 4px;
-}
-.profile-username-big { font-size: 14px; color: var(--text-3); margin-bottom: 8px; }
-.profile-bio-big { font-size: 13px; color: var(--text-2); max-width: 320px; margin: 0 auto; }
-
-.stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
-.stat-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-  padding: 14px; text-align: center; display: flex; align-items: center; gap: 10px;
-}
-.stat-icon {
-  width: 44px; height: 44px; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0;
-}
-.stat-icon.blue { background: rgba(79,140,255,0.15); color: var(--accent); }
-.stat-icon.green { background: rgba(34,197,94,0.15); color: var(--green); }
-.stat-info { text-align: right; }
-.stat-label { font-size: 12px; color: var(--text-3); }
-.stat-value { font-size: 20px; font-weight: 800; color: var(--accent); }
-.stat-icon.green + .stat-info .stat-value { color: var(--green); }
-
-.menu-list {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 16px; overflow: hidden; margin-top: 12px;
-}
-.menu-item {
-  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
-  cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.2s;
-}
-.menu-item:last-child { border-bottom: none; }
-.menu-item:hover { background: var(--bg-3); }
-.menu-icon {
-  width: 40px; height: 40px; border-radius: 11px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; flex-shrink: 0;
-}
-.menu-icon.purple { background: rgba(124,92,255,0.2); }
-.menu-icon.red { background: rgba(239,68,68,0.2); }
-.menu-icon.blue { background: rgba(79,140,255,0.2); }
-.menu-icon.yellow { background: rgba(234,179,8,0.2); }
-.menu-text { flex: 1; font-size: 14px; font-weight: 600; }
-.menu-arrow { color: var(--text-3); font-size: 20px; }
-
-/* ============ PV SCREEN ============ */
-.pv-header {
-  padding: 12px 16px; border-bottom: 1px solid var(--border);
-  background: var(--card); display: flex; align-items: center;
-  gap: 12px; position: sticky; top: 0; z-index: 10;
-}
-.pv-header-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; font-weight: 700; color: #fff;
-  background-size: cover; background-position: center;
-  position: relative; flex-shrink: 0;
-}
-.pv-header-info { flex: 1; min-width: 0; }
-.pv-header-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-.pv-header-sub { font-size: 12px; color: var(--text-3); }
-#pv-messages {
-  flex: 1; overflow-y: auto; padding: 16px;
-  display: flex; flex-direction: column; gap: 10px; min-height: calc(100vh - 220px);
-}
-
-/* ============ MODAL ============ */
-.modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-  backdrop-filter: blur(6px); z-index: 1000; display: none;
-  align-items: center; justify-content: center; padding: 20px;
-}
-.modal-overlay.active { display: flex; }
-.modal-box {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 20px; padding: 24px; max-width: 380px; width: 100%;
-  text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-  animation: modalIn 0.25s ease-out;
-}
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-.modal-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-.modal-text { font-size: 14px; color: var(--text-2); margin-bottom: 20px; line-height: 1.6; }
-.modal-btn {
-  width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
-  color: #fff; border-radius: 12px; font-size: 14px; font-weight: 700;
-}
-
-/* ============ EMOJI PICKER ============ */
-.emoji-picker {
-  position: fixed; bottom: 90px; right: 16px; left: 16px;
-  max-width: 420px; margin: 0 auto; background: var(--card);
-  border: 1px solid var(--border); border-radius: 16px;
-  padding: 12px; z-index: 500; display: none;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.6); max-height: 280px; overflow-y: auto;
-}
-.emoji-picker.active { display: block; animation: modalIn 0.2s ease-out; }
-.emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
-.emoji-item { font-size: 22px; padding: 6px; border-radius: 8px; transition: background 0.15s; }
-.emoji-item:hover { background: var(--bg-3); }
-
-/* ============ IMG VIEWER ============ */
-.img-viewer {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.95);
-  z-index: 2000; display: none; align-items: center;
-  justify-content: center; padding: 20px;
-}
-.img-viewer.active { display: flex; }
-.img-viewer img { max-width: 100%; max-height: 100%; border-radius: 12px; }
-.img-viewer-close {
-  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
-  background: rgba(255,255,255,0.1); color: #fff; border-radius: 50%;
-  font-size: 24px; display: flex; align-items: center; justify-content: center;
-}
-
-/* ============ EDIT PROFILE SCREEN ============ */
-.edit-avatar-wrap { text-align: center; margin: 20px 0; }
-.edit-avatar {
-  width: 100px; height: 100px; margin: 0 auto 10px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--primary), var(--accent));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 40px; font-weight: 800; color: #fff;
-  background-size: cover; background-position: center;
-  border: 3px solid var(--primary); cursor: pointer;
+@media(max-width:520px){
+  .hero{padding:30px 0 16px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .mockup-wrap{width:235px;height:470px;}
+  .float-card{padding:7px 10px;font-size:10px;}
+  .float-card b{font-size:12px;}
+  .f1{left:-12px;top:36px;}
+  .f2{right:-12px;bottom:84px;}
+  .cta{padding:28px 16px;border-radius:22px;}
+  .cta .btn-gold{width:100%;justify-content:center;}
+  .top-dl span.tx{display:none;}
+  .top-dl{padding:10px 12px;}
 }
 </style>
 </head>
-<body><!-- ============ AUTH SCREEN ============ -->
-<div id="screen-auth">
-  <div class="auth-box">
-    <div class="auth-logo">
-      <div class="auth-logo-icon">💬</div>
-      <h1>شاهکار چت</h1>
-      <p>با دوستانت گپ بزن 💜</p>
-    </div>
+<body>
 
-    <div class="auth-tabs">
-      <button id="tab-login" class="active" onclick="switchAuthTab('login')">ورود</button>
-      <button id="tab-signup" onclick="switchAuthTab('signup')">ثبت‌نام</button>
+<!-- ===== Header ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo">🕌</span>
+      <div>
+        <span class="name">نور</span>
+        <small>قرآن، ذکر و اوقات شرعی</small>
+      </div>
     </div>
-
-    <!-- LOGIN FORM -->
-    <div id="form-login">
-      <div class="form-group">
-        <label>نام کاربری</label>
-        <input type="text" id="login-username" placeholder="username" dir="ltr">
-      </div>
-      <div class="form-group">
-        <label>رمز عبور</label>
-        <input type="password" id="login-password" placeholder="••••••••" dir="ltr">
-      </div>
-      <button class="btn-primary" onclick="doLogin()">ورود به شاهکار چت</button>
-      <div id="bazaar-download-box" style="margin-top: 15px; width: 100%; display: none;">
-    <a href="https://cafebazaar.ir/app/com.mmd.chatplus" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; color: #22c55e; text-decoration: none; padding: 14px; border-radius: 12px; font-family: 'Vazirmatn', sans-serif; font-weight: bold; font-size: 15px; width: 100%; box-sizing: border-box; transition: all 0.3s;">
-        <span>📥</span>
-        <span>دانلود نسخه رسمی از کافه‌بازار</span>
+    <!-- DOWNLOAD-LINK: لینک کافه‌بازار را اینجا و پایین‌تر جایگزین کن -->
+    <a class="top-dl" href="https://cafebazaar.ir/app/com.noor.quran" target="_blank" rel="noopener">
+      <span>⬇️</span><span class="tx">دانلود رایگان</span>
     </a>
-</div>
-      <div class="saved-accounts" id="saved-accounts"></div>
-    </div>
-
-    <!-- SIGNUP FORM -->
-    <div id="form-signup" class="hidden">
-      <div class="avatar-upload">
-        <div class="avatar-preview" id="signup-avatar-preview" onclick="document.getElementById('signup-avatar-input').click()">📷</div>
-        <div class="avatar-upload-btn" onclick="document.getElementById('signup-avatar-input').click()">انتخاب عکس پروفایل</div>
-        <input type="file" id="signup-avatar-input" accept="image/*" onchange="handleAvatarSelect(event)" hidden>
-      </div>
-      <div class="form-group">
-        <label>نام نمایشی</label>
-        <input type="text" id="signup-name" placeholder="مثلاً: علی رضایی">
-      </div>
-      <div class="form-group">
-        <label>نام کاربری (انگلیسی)</label>
-        <input type="text" id="signup-username" placeholder="ali_rezaei" dir="ltr">
-      </div>
-      <div class="form-group">
-        <label>رمز عبور</label>
-        <input type="password" id="signup-password" placeholder="حداقل ۴ حرف" dir="ltr">
-      </div>
-      <div class="form-group">
-        <label>بیوگرافی (اختیاری)</label>
-        <textarea id="signup-bio" placeholder="یه توضیح کوتاه از خودت..."></textarea>
-      </div>
-      <div class="terms-row" onclick="toggleTerms()">
-        <input type="checkbox" id="accept-terms">
-        <span>قوانین و شرایط شاهکار چت را می‌پذیرم</span>
-      </div>
-      <button class="btn-primary" onclick="doSignup()">ساخت حساب کاربری</button>
-    </div>
   </div>
-</div>
+</header>
 
-<!-- ============ MAIN APP ============ -->
-<div id="app" class="hidden">
-
-  <!-- HEADER -->
-  <header class="app-header">
-    <div class="app-logo">
-      <div class="app-logo-icon">💬</div>
-      <span class="app-logo-text">شاهکار چت</span>
-    </div>
-    <div class="header-actions">
-      <!-- دکمه پنل ادمین از اینجا حذف شد -->
-      <button class="icon-btn" onclick="doLogout()">🚪</button>
-    </div>
-  </header>
-
-  <div id="banned-banner" class="banned-banner hidden">🚫 حساب شما مسدود شده است</div>
-
-  <!-- ============ TAB: CHAT ============ -->
-  <div id="tab-chat">
-
-    <!-- SIDEBAR: ONLINE USERS -->
-    <aside class="online-sidebar">
-      <div class="sidebar-header">
-        <h3>کاربران آنلاین <span class="online-badge" id="online-count">0</span></h3>
-      </div>
-      <div class="sidebar-users" id="sidebar-users"></div>
-      <div class="sidebar-footer">پایان لیست</div>
-    </aside>
-
-    <!-- CHAT AREA -->
-    <section class="chat-area">
-      <div class="chat-header">
-        <div class="chat-header-avatar">💬</div>
-        <div class="chat-header-info">
-          <div class="chat-header-name">گروه عمومی</div>
-          <div class="chat-header-sub">همه کاربران</div>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1>نور؛ همراه معنوی شما</h1>
+        <div class="tagline">قرآن کریم • تسبیح دیجیتال • اوقات شرعی و قبله‌نما</div>
+        <p class="desc">
+          «نور» یک اپلیکیشن فارسی و رایگان است که قرآن کریم را با صوت و ترجمه، تسبیح دیجیتال با ثبت آمار روزانه، اوقات شرعی دقیق برای بیش از ۲۸۰ شهر ایران و قبله‌نما را در یک محیط آرام و زیبا کنار هم قرار می‌دهد؛ تا یاد خدا همیشه در دسترس شما باشد. 🌙
+        </p>
+        <div class="hero-btns">
+          <!-- DOWNLOAD-LINK -->
+          <a class="btn-gold" href="https://cafebazaar.ir/app/com.noor.quran" target="_blank" rel="noopener">
+            ⬇️ دانلود از کافه‌بازار
+          </a>
+          <a class="btn-outline" href="https://mohammad50972r-svg.github.io/mmd-ai/noor/" target="_blank" rel="noopener">
+            🌐 استفاده از نسخه وب
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill">✅ <b>رایگان</b> و بدون تبلیغات</span>
+          <span class="pill">📱 بدون نیاز به ثبت‌نام پیچیده</span>
+          <span class="pill">🕌 بیش از <b>۲۸۰ شهر</b> ایران</span>
         </div>
       </div>
 
-      <div class="messages-container" id="messages-container"></div>
-
-      <!-- Reply Bar -->
-      <div class="reply-bar" id="reply-bar">
-        <div class="reply-bar-body">
-          <div class="reply-bar-name"></div>
-          <div class="reply-bar-text"></div>
-        </div>
-        <button class="close-btn" onclick="clearReply('group')">✕</button>
-      </div>
-
-      <!-- Image Preview -->
-      <div class="img-preview-bar" id="img-preview-bar">
-        <div class="img-preview-thumb"></div>
-        <div class="reply-bar-body">
-          <div class="reply-bar-name">ارسال عکس</div>
-          <div class="reply-bar-text">آمادهٔ ارسال</div>
-        </div>
-        <button class="close-btn" onclick="cancelGroupImage()">✕</button>
-      </div>
-
-      <!-- Input -->
-      <div class="chat-input-area">
-        <button class="attach-btn" onclick="document.getElementById('group-img-input').click()">📎</button>
-        <input type="file" id="group-img-input" accept="image/*" onchange="handleGroupImage(event)" hidden>
-        <button class="attach-btn" onclick="openEmojiPicker('group')">😊</button>
-        <input type="text" class="chat-input" id="msg-input" placeholder="پیام خود را بنویسید...">
-        <button class="send-btn" onclick="sendMessage()">📤</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- ============ TAB: USERS ============ -->
-  <div id="tab-users" class="hidden">
-    <div class="screen-body">
-      <div class="search-box">
-        <input type="text" id="user-search" placeholder="جستجوی کاربر..." oninput="searchUsers()">
-      </div>
-      <div class="users-list" id="users-list"></div>
-    </div>
-  </div>
-
-  <!-- ============ TAB: PROFILE ============ -->
-  <div id="tab-profile" class="hidden">
-    <div class="profile-top">
-      <div class="profile-big-avatar" id="profile-big-avatar">?</div>
-      <div class="profile-name-big" id="profile-name-big">-</div>
-      <div class="profile-username-big" id="profile-username-big">@-</div>
-      <div class="profile-bio-big" id="profile-bio-big"></div>
-    </div>
-
-    <div class="screen-body">
-      <div class="stats-row">
-        <div class="stat-card">
-          <div class="stat-icon blue">💬</div>
-          <div class="stat-info">
-            <div class="stat-label">پیام‌ها</div>
-            <div class="stat-value" id="stat-messages">0</div>
+      <div>
+        <div class="mockup-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="p-top">
+                <div class="p-title">🕌 نور</div>
+                <div class="p-coin">🪙 خوش آمدی</div>
+              </div>
+              <div class="p-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+              <div class="p-ayah">
+                <div class="ar">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+                <div class="tr">پس به‌راستی که با هر سختی، آسانی است.</div>
+                <div class="rf">سوره شرح، آیه ۵</div>
+              </div>
+              <div class="p-grid">
+                <div class="p-tile"><span class="ic">📖</span><span class="lb">قرآن کریم</span></div>
+                <div class="p-tile"><span class="ic">📿</span><span class="lb">تسبیح</span></div>
+                <div class="p-tile"><span class="ic">🕰️</span><span class="lb">اوقات شرعی</span></div>
+                <div class="p-tile"><span class="ic">⭐</span><span class="lb">آیات محبوب</span></div>
+              </div>
+              <div class="p-stats">
+                <div class="p-stat"><b>۳۳</b><span>ذکر امروز</span></div>
+                <div class="p-stat"><b>۱۲۰</b><span>کل ذکرها</span></div>
+                <div class="p-stat"><b>۷</b><span>روز پیاپی</span></div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon green">👥</div>
-          <div class="stat-info">
-            <div class="stat-label">کاربران</div>
-            <div class="stat-value" id="stat-users">0</div>
+
+          <div class="float-card f1">
+            <span class="ic">📿</span>
+            <div>
+              <b>۳۳ بار</b>
+              <small>سبحان الله</small>
+            </div>
+          </div>
+          <div class="float-card f2">
+            <span class="ic">🌇</span>
+            <div>
+              <b>۱۸:۱۲</b>
+              <small>اذان مغرب</small>
+            </div>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="menu-list">
-        <div class="menu-item" onclick="openEditProfile()">
-          <div class="menu-icon purple">✏️</div>
-          <div class="menu-text">ویرایش پروفایل</div>
-          <div class="menu-arrow">‹</div>
+<!-- ===== Features ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">✨ امکانات نور</span>
+      <h2>هرچه برای یک لحظه معنوی نیاز دارید</h2>
+      <p>نور طوری طراحی شده که ساده، سریع و آرام باشد؛ همه‌چیز در یک اپلیکیشن فارسی و رایگان.</p>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="ic">📖</div>
+        <h3>قرآن کریم کامل</h3>
+        <p>تمام ۱۱۴ سوره با متن عربی (عثمانی) و ترجمه روان فارسی. قرائت با صدای مشاری العفاسی، پخش تکی هر آیه یا پخش خودکار کل سوره.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📿</div>
+        <h3>تسبیح دیجیتال</h3>
+        <p>۱۲ ذکر معروف (تسبیحات حضرت زهرا، استغفار، صلوات، ذکر یونس و...) با شمارنده لمسی، لرزش ملایم و هدف‌گذاری دلخواه.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">🕌</div>
+        <h3>اوقات شرعی و قبله</h3>
+        <p>اوقات دقیق اذان برای بیش از ۲۸۰ شهر ایران، جستجوی سریع شهرها، شمارش معکوس زنده تا اذان بعدی و محاسبه دقیق جهت قبله.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📅</div>
+        <h3>آیه و حدیث روزانه</h3>
+        <p>هر روز یک آیه و یک حدیث زیبا در صفحه اصلی؛ انگیزه‌ای تازه برای شروع روز.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">⭐</div>
+        <h3>آیات محبوب</h3>
+        <p>آیه‌های مورد علاقه‌ات را با یک لمس ستاره کن و همیشه در دسترس داشته باش.</p>
+      </div>
+      <div class="feat">
+        <div class="ic">📈</div>
+        <h3>آمار و زنجیره معنوی</h3>
+        <p>تعداد ذکرهای امروز، کل ذکرها و روزهای پیاپی که ذکر گفته‌ای را ثبت کن و زنجیره‌ات را قطع نکن!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Highlight strip ===== -->
+<section>
+  <div class="wrap">
+    <div class="strip">
+      <div class="txt">
+        <h3>آرامش با یاد خدا</h3>
+        <p>در شلوغی روزمره، چند لحظه‌ای را به یاد خدا اختصاص بده. نور این لحظه‌ها را ساده‌تر، زیباتر و در دسترس‌تر می‌کند.</p>
+      </div>
+      <div class="ar">
+        أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
+        <small>آگاه باشید که دل‌ها به یاد خدا آرام می‌گیرد (رعد، ۲۸)</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Why Noor ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">🌙 چرا نور؟</span>
+      <h2>ساده، زیبا و بدون دردسر</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why">
+        <div class="num">۱</div>
+        <div>
+          <h4>کاملاً فارسی و راست‌چین</h4>
+          <p>طراحی شده از ابتدا برای فارسی‌زبانان؛ فونت امیری برای متن قرآن و وزیرمتن برای بخش‌های فارسی.</p>
         </div>
-        <div class="menu-item" onclick="openSupportModal()">
-    <div class="menu-icon" style="background: rgba(124, 92, 255, 0.2); color: #7c5cff;">🎧</div>
-    <div class="menu-text">پشتیبانی</div>
-    <div class="menu-arrow">❮</div>
+      </div>
+      <div class="why">
+        <div class="num">۲</div>
+        <div>
+          <h4>رایگان و بدون تبلیغات</h4>
+          <p>هیچ تبلیغی در برنامه وجود ندارد و همه امکانات بدون پرداخت در اختیار شماست.</p>
         </div>
-        <div class="menu-item" onclick="window.open('https://t.me/Chetplas', '_blank')">
-    <div class="menu-icon" style="background: rgba(34, 197, 94, 0.2); color: #22c55e;">📥</div>
-    <div class="menu-text">عضویت در کانال تلگرام</div>
-    <div class="menu-arrow">❮</div>
+      </div>
+      <div class="why">
+        <div class="num">۳</div>
+        <div>
+          <h4>بدون فیلترشکن کار می‌کند</h4>
+          <p>متن قرآن، صوت و اوقات شرعی از سرورهای قابل دسترس بارگذاری می‌شود و پس از اولین استفاده ذخیره می‌شود.</p>
         </div>
-        <!-- گزینه پنل مدیریت از اینجا حذف شد -->
-        <div class="menu-item" onclick="openReportModal()">
-          <div class="menu-icon yellow">📢</div>
-          <div class="menu-text">ارسال گزارش</div>
-          <div class="menu-arrow">‹</div>
+      </div>
+      <div class="why">
+        <div class="num">۴</div>
+        <div>
+          <h4>طراحی آرام و اسلامی</h4>
+          <p>تم سرمه‌ای، زمردی و طلایی با الگوهای اسلامی، بدون هیچ شلوغی و با انیمیشن‌های نرم.</p>
         </div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav">
-    <button id="btab-chat" class="active" onclick="switchBottomTab('chat')">
-      <span class="nav-icon">💬</span>
-      <span>چت</span>
-    </button>
-    <button id="btab-users" onclick="switchBottomTab('users')">
-      <span class="nav-icon">👥</span>
-      <span>کاربران</span>
-    </button>
-    <button id="btab-profile" onclick="switchBottomTab('profile')">
-      <span class="nav-icon">👤</span>
-      <span>پروفایل</span>
-    </button>
-  </nav>
-</div><!-- ============ PV SCREEN ============ -->
-<div class="screen" id="screen-pv">
-  <div class="pv-header">
-    <button class="back-btn" onclick="closePv()">→</button>
-    <div class="pv-header-avatar" id="pv-avatar">?</div>
-    <div class="pv-header-info">
-      <div class="pv-header-name" id="pv-name">-</div>
-      <div class="pv-header-sub" id="pv-online">-</div>
+<!-- ===== Download CTA ===== -->
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <span class="ico">🕌</span>
+      <h2>نور را همین حالا دانلود کنید</h2>
+      <p>قرآن کریم با صوت و ترجمه، تسبیح دیجیتال، اوقات شرعی دقیق و قبله‌نما — همه در یک اپلیکیشن رایگان و فارسی.</p>
+
+      <!-- DOWNLOAD-LINK: این لینک را با لینک کافه‌بازار برنامه خودت جایگزین کن -->
+      <a class="btn-gold" href="https://cafebazaar.ir/app/com.noor.quran" target="_blank" rel="noopener">
+        ⬇️ دانلود از کافه‌بازار
+      </a>
+
+      <div class="sub">
+        تا زمان انتشار در کافه‌بازار می‌تونی از
+        <a href="https://mohammad50972r-svg.github.io/mmd-ai/noor/" target="_blank" rel="noopener">نسخه وب نور</a>
+        استفاده کنی 🌙
+      </div>
     </div>
-    <!-- دکمه گزارش مختص همین کاربر -->
-    <button class="icon-btn" onclick="openReportModal(currentPvUser ? currentPvUser.id : null)">📢</button>
   </div>
+</section>
 
-  <div id="pv-messages"></div>
-
-  <div class="reply-bar" id="pv-reply-bar">
-    <div class="reply-bar-body">
-      <div class="reply-bar-name"></div>
-      <div class="reply-bar-text"></div>
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-brand">🕌 نور | قرآن، ذکر و اوقات شرعی</div>
+    <div>با آرزوی آرامش برای شما 🌹</div>
+    <div class="f-links">
+      <a href="https://mohammad50972r-svg.github.io/mmd-ai/noor/" target="_blank" rel="noopener">نسخه وب</a>
+      <!-- DOWNLOAD-LINK -->
+      <a href="https://cafebazaar.ir/app/com.noor.quran" target="_blank" rel="noopener">کافه‌بازار</a>
     </div>
-    <button class="close-btn" onclick="clearReply('pv')">✕</button>
   </div>
+</footer>
 
-  <div class="img-preview-bar" id="pv-img-preview">
-    <div class="img-preview-thumb"></div>
-    <div class="reply-bar-body">
-      <div class="reply-bar-name">ارسال عکس</div>
-      <div class="reply-bar-text">آمادهٔ ارسال</div>
-    </div>
-    <button class="close-btn" onclick="cancelPvImage()">✕</button>
-  </div>
-
-  <div class="chat-input-area">
-    <button class="attach-btn" onclick="document.getElementById('pv-img-input').click()">📎</button>
-    <input type="file" id="pv-img-input" accept="image/*" onchange="handlePvImage(event)" hidden>
-    <button class="attach-btn" onclick="openEmojiPicker('pv')">😊</button>
-    <input type="text" class="chat-input" id="pv-input" placeholder="پیام خود را بنویسید...">
-    <button class="send-btn" onclick="sendPvMessage()">📤</button>
-  </div>
-</div>
-
-<!-- ============ EDIT PROFILE SCREEN ============ -->
-<div class="screen" id="screen-edit-profile">
-  <div class="screen-header">
-    <button class="back-btn" onclick="closeEditProfile()">→</button>
-    <div class="screen-title">ویرایش پروفایل</div>
-  </div>
-  <div class="screen-body">
-    <div class="edit-avatar-wrap">
-      <div class="edit-avatar" id="profile-big-avatar" onclick="document.getElementById('profile-avatar-input').click()">?</div>
-      <input type="file" id="profile-avatar-input" accept="image/*" onchange="handleProfileAvatarSelect(event)" hidden>
-      <div class="muted">برای تغییر عکس کلیک کن</div>
-    </div>
-    <div class="form-group">
-      <label>نام نمایشی</label>
-      <input type="text" id="edit-name" placeholder="نام شما">
-    </div>
-    <div class="form-group">
-      <label>بیوگرافی</label>
-      <textarea id="edit-bio" placeholder="درباره خودت بنویس..."></textarea>
-    </div>
-    <button class="btn-primary" onclick="saveProfile()">ذخیره تغییرات</button>
-  </div>
-</div>
-
-<!-- ============ MODALS ============ -->
-<div class="modal-overlay" id="msg-modal">
-  <div class="modal-box">
-    <div class="modal-title" id="modal-title">پیام</div>
-    <div class="modal-text" id="modal-text"></div>
-    <button class="modal-btn" onclick="closeModal('msg-modal')">باشه</button>
-  </div>
-</div>
-
-<div class="modal-overlay" id="report-modal">
-  <div class="modal-box">
-    <div class="modal-title">📢 گزارش تخلف</div>
-    <div class="modal-text" id="report-modal-text">دلیل گزارش را وارد کن</div>
-    <div class="form-group">
-      <textarea id="report-reason" placeholder="مثلاً: توهین، اسپم..."></textarea>
-    </div>
-    <button class="modal-btn" onclick="submitReport()">ارسال گزارش</button>
-    <button class="btn-secondary" onclick="closeModal('report-modal')">انصراف</button>
-  </div>
-</div>
-
-<!-- ============ EMOJI PICKER ============ -->
-<div class="emoji-picker" id="emoji-picker">
-  <div class="emoji-grid" id="emoji-grid"></div>
-</div>
-
-<!-- ============ IMAGE VIEWER ============ -->
-<div class="img-viewer" id="img-viewer" onclick="closeImgViewer()">
-  <button class="img-viewer-close" onclick="closeImgViewer()">✕</button>
-  <img id="img-viewer-img" src="" alt="">
-</div>
-
-<script>/* ============ SUPABASE INIT ============ */
-const SUPABASE_URL = 'https://dznjirjgxqfkdulriqxy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_U4RPxsx_VUcldfgyH46Npw_Xp1xfiol';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-/* ============ STATE ============ */
-let currentUser = null;
-let realtimeChannel = null;
-let pvChannel = null;
-let seenChannel = null;
-let allUsersCache = [];
-let allMessagesCache = [];
-let allPvMessages = [];
-let allSeenCache = [];
-let avatarFile = null;
-let profileAvatarFile = null;
-let currentPvUser = null;
-let currentBottomTab = 'chat';
-let emojiTarget = 'group';
-let replyTarget = { group: null, pv: null };
-let reportTargetUser = null; // متغیر جدید برای نگه داشتن آیدی کاربری که گزارش می‌شود
-const STORAGE_KEY = 'chatplus_accounts';
-const ONLINE_TIMEOUT = 60000;
-
-const EMOJIS = ['😀','😁','😂','🤣','😊','😍','😘','😎','🤩','🥳','😇','🙂','🙃','😉','😌','😔','😢','😭','😤','😡','🤯','😱','😴','🤔','🤨','😐','😬','🤗','🤭','🤫','👍','👎','👏','🙏','💪','👋','✌️','🤝','❤️','🧡','💛','💚','💙','💜','🖤','💔','💕','💖','✨','⭐','🌟','⚡','🔥','💯','💢','💥','🎉','🎊','🎁','🌸','🌹','🌺','🍀','🌈','☀️','🌙','☁️','☔','🍎','🍕','🍔','☕','🎵','🎶','⚽','🏀','🎮','📱','💻','📷','🎬','🚀','✈️','🚗','🏆','🥇','🎯','💡','📌','📢','✅','❌','⚠️','❓','❕','💬'];
-
-/* ============ HELPERS ============ */
-function playNotificationSound() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.frequency.value = 880;
-    osc.type = 'sine';
-    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
-    osc.start(ctx.currentTime);
-    osc.stop(ctx.currentTime + 0.4);
-  } catch(e) {}
-}
-function openImgViewer(url) {
-  document.getElementById('img-viewer-img').src = url;
-  document.getElementById('img-viewer').classList.add('active');
-}
-function closeImgViewer() { document.getElementById('img-viewer').classList.remove('active'); }
-function showModal(title, text) {
-  document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-text').textContent = text;
-  document.getElementById('msg-modal').classList.add('active');
-}
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-function getInitial(name) { return (name || '?').trim().charAt(0).toUpperCase(); }
-function escapeHtml(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function timeAgo(ts) {
-  if (!ts) return '';
-  const d = new Date(ts);
-  const diff = (Date.now() - d.getTime()) / 1000;
-  if (diff < 60) return 'الان';
-  if (diff < 3600) return Math.floor(diff/60) + ' د';
-  if (diff < 86400) return Math.floor(diff/3600) + ' س';
-  return Math.floor(diff/86400) + ' روز';
-}
-function fullDate(ts) {
-  if (!ts) return '-';
-  return new Date(ts).toLocaleDateString('fa-IR') + ' ' + new Date(ts).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'});
-}
-function isOnline(user) {
-  if (!user.last_seen) return false;
-  return (Date.now() - new Date(user.last_seen).getTime()) < ONLINE_TIMEOUT;
-}
-function verifiedBadge(v) { return v ? '<span class="verified-badge">✓</span>' : ''; }
-function isMessageSeen(id, type) {
-  return allSeenCache.some(s => s.message_id === id && s.message_type === type && s.user_id !== currentUser.id);
-}
-
-/* ============ LOCAL ACCOUNTS ============ */
-function getSavedAccounts() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; } }
-function saveAccount(acc) {
-  const accounts = getSavedAccounts();
-  const idx = accounts.findIndex(a => a.username === acc.username);
-  if (idx >= 0) accounts[idx] = acc; else accounts.push(acc);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
-}
-function removeAccount(username) {
-  const accounts = getSavedAccounts().filter(a => a.username !== username);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts));
-}
-
-/* ============ AUTH UI ============ */
-function switchAuthTab(tab) {
-  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
-  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
-  document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
-  document.getElementById('form-signup').classList.toggle('hidden', tab !== 'signup');
-}
-function toggleTerms() {
-  const cb = document.getElementById('accept-terms');
-  cb.checked = !cb.checked;
-}
-function handleAvatarSelect(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  avatarFile = file;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const prev = document.getElementById('signup-avatar-preview');
-    prev.style.backgroundImage = 'url(' + e.target.result + ')';
-    prev.textContent = '';
-  };
-  reader.readAsDataURL(file);
-}
-
-/* ============ UPLOAD ============ */
-async function uploadAvatar(file, username) {
-  const ext = file.name.split('.').pop() || 'jpg';
-  const fileName = username + '_' + Date.now() + '.' + ext;
-  const { error } = await sb.storage.from('avatars').upload(fileName, file, { cacheControl:'3600', upsert:false });
-  if (error) throw error;
-  const { data: urlData } = sb.storage.from('avatars').getPublicUrl(fileName);
-  return urlData.publicUrl;
-}
-async function uploadChatImage(file, username) {
-  const ext = file.name.split('.').pop() || 'jpg';
-  const fileName = username + '_' + Date.now() + '.' + ext;
-  const { error } = await sb.storage.from('chat-images').upload(fileName, file, { cacheControl:'3600', upsert:false });
-  if (error) throw error;
-  const { data: urlData } = sb.storage.from('chat-images').getPublicUrl(fileName);
-  return urlData.publicUrl;
-}
-
-/* ============ SIGNUP / LOGIN ============ */
-async function doSignup() {
-  const name = document.getElementById('signup-name').value.trim();
-  const username = document.getElementById('signup-username').value.trim().toLowerCase();
-  const password = document.getElementById('signup-password').value;
-  const bio = document.getElementById('signup-bio').value.trim();
-  const terms = document.getElementById('accept-terms').checked;
-  if (name.length < 2) { showModal('❌ خطا', 'نام باید حداقل ۲ حرف باشد'); return; }
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) { showModal('❌ خطا', 'نام کاربری باید ۳-۲۰ حرف انگلیسی'); return; }
-  if (password.length < 4) { showModal('❌ خطا', 'رمز باید حداقل ۴ حرف باشد'); return; }
-  if (!terms) { showModal('❌ خطا', 'لطفاً قوانین را بپذیرید'); return; }
-  try {
-    const { data: existing } = await sb.from('users').select('id').eq('username', username);
-    if (existing && existing.length > 0) { showModal('❌ خطا', 'این نام کاربری قبلاً استفاده شده'); return; }
-    let avatarUrl = '';
-    if (avatarFile) { try { avatarUrl = await uploadAvatar(avatarFile, username); } catch(e) {} }
-    const { data, error } = await sb.from('users').insert([{
-      username, password, display_name:name, bio, avatar_url:avatarUrl, last_seen:new Date().toISOString()
-    }]).select().single();
-    if (error) { showModal('❌ خطا', 'خطا در ثبت‌نام: ' + error.message); return; }
-    saveAccount({ username, password, display_name:name, avatar_url:avatarUrl });
-    currentUser = data;
-    localStorage.setItem('savedUserSession', JSON.stringify(currentUser));
-    avatarFile = null;
-    enterApp();
-  } catch(e) { showModal('❌ خطا', e.message); }
-}
-
-async function doLogin() {
-  const username = document.getElementById('login-username').value.trim().toLowerCase();
-  const password = document.getElementById('login-password').value;
-  if (!username || !password) { showModal('❌ خطا', 'نام کاربری و رمز را وارد کنید'); return; }
-  try {
-    const { data, error } = await sb.from('users').select('*').eq('username', username).eq('password', password).single();
-    if (error || !data) { showModal('❌ خطا', 'نام کاربری یا رمز اشتباه است'); return; }
-    if (data.is_banned) { showModal('🚫 مسدود', 'حساب شما مسدود شده است'); return; }
-    currentUser = data;
-    localStorage.setItem('savedUserSession', JSON.stringify(currentUser));
-    saveAccount({ username:data.username, password:data.password, display_name:data.display_name, avatar_url:data.avatar_url });
-    enterApp();
-  } catch(e) { showModal('❌ خطا', 'نام کاربری یا رمز اشتباه است'); }
-}/* ============ ENTER APP ============ */
-function enterApp() {
-  document.getElementById('screen-auth').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  switchBottomTab('chat');
-  updateProfileUI();
-  document.getElementById('banned-banner').classList.toggle('hidden', !currentUser.is_banned);
-  loadAllUsers();
-  loadMessages();
-  loadSeenMessages();
-  subscribeRealtime();
-  updateLastSeen();
-  buildEmojiPicker();
-}
-
-function switchBottomTab(tab) {
-  currentBottomTab = tab;
-  document.getElementById('tab-chat').classList.toggle('hidden', tab !== 'chat');
-  document.getElementById('tab-users').classList.toggle('hidden', tab !== 'users');
-  document.getElementById('tab-profile').classList.toggle('hidden', tab !== 'profile');
-  ['chat','users','profile'].forEach(t => {
-    const btn = document.getElementById('btab-' + t);
-    if (btn) btn.classList.toggle('active', t === tab);
-  });
-  if (tab === 'users') renderUsersScreen();
-  if (tab === 'profile') updateProfileUI();
-}
-
-function updateProfileUI() {
-  if (!currentUser) return;
-  const pbAv = document.getElementById('profile-big-avatar');
-  const url = currentUser.avatar_url ? currentUser.avatar_url + (currentUser.avatar_url.includes('?') ? '&' : '?') + 'v=' + Date.now() : '';
-  if (currentUser.avatar_url && pbAv) {
-    pbAv.style.backgroundImage = 'url(' + url + ')';
-    pbAv.textContent = '';
-  } else if (pbAv) {
-    pbAv.textContent = getInitial(currentUser.display_name);
-    pbAv.style.backgroundImage = '';
-  }
-  const nameHtml = escapeHtml(currentUser.display_name || '-') + verifiedBadge(currentUser.is_verified);
-  const pbName = document.getElementById('profile-name-big');
-  if (pbName) pbName.innerHTML = nameHtml;
-  const pbUser = document.getElementById('profile-username-big');
-  if (pbUser) pbUser.textContent = '@' + currentUser.username;
-  const pbBio = document.getElementById('profile-bio-big');
-  if (pbBio) pbBio.textContent = currentUser.bio || '';
-  const statMsg = document.getElementById('stat-messages');
-  const statUsr = document.getElementById('stat-users');
-  if (statMsg) statMsg.textContent = allMessagesCache.length;
-  if (statUsr) statUsr.textContent = allUsersCache.length;
-}
-
-async function updateLastSeen() {
-  try { await sb.from('users').update({ last_seen: new Date().toISOString() }).eq('id', currentUser.id); } catch(e) {}
-}
-setInterval(() => { if (currentUser) updateLastSeen(); }, 30000);
-
-/* ============ LOAD DATA ============ */
-async function loadAllUsers() {
-  try {
-    const { data, error } = await sb.from('users').select('*').order('last_seen', { ascending: false });
-    if (error) throw error;
-    allUsersCache = data || [];
-    updateProfileUI();
-    renderUsersScreen();
-    renderOnlineSidebar();
-    renderOnlineList();
-  } catch(e) { console.error('loadAllUsers', e); }
-}
-
-async function loadMessages() {
-  try {
-    const { data, error } = await sb.from('messages').select('*').order('created_at', { ascending: true }).limit(500);
-    if (error) throw error;
-    allMessagesCache = data || [];
-    renderGroupMessages();
-    updateProfileUI();
-  } catch(e) { console.error('loadMessages', e); }
-}
-
-async function loadSeenMessages() {
-  try {
-    const { data, error } = await sb.from('seen_messages').select('*');
-    if (error) throw error;
-    allSeenCache = data || [];
-    renderGroupMessages();
-  } catch(e) { console.error('loadSeenMessages', e); }
-}
-
-async function loadPvMessages(otherUserId) {
-  try {
-    const { data, error } = await sb.from('pv_messages').select('*')
-      .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${currentUser.id})`)
-      .order('created_at', { ascending: true }).limit(300);
-    if (error) throw error;
-    allPvMessages = data || [];
-    renderPvMessages();
-  } catch(e) { console.error('loadPvMessages', e); }
-}
-
-/* ============ REALTIME ============ */
-function subscribeRealtime() {
-  if (realtimeChannel) sb.removeChannel(realtimeChannel);
-  realtimeChannel = sb.channel('chatplus-realtime')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'messages' }, payload => {
-      if (payload.eventType === 'INSERT') {
-        if (payload.new && !allMessagesCache.some(m => m.id === payload.new.id)) {
-          allMessagesCache.push(payload.new);
-          if (payload.new.user_id !== currentUser.id) playNotificationSound();
-          renderGroupMessages();
-          updateProfileUI();
-        }
-      } else if (payload.eventType === 'DELETE') {
-        allMessagesCache = allMessagesCache.filter(m => m.id !== payload.old.id);
-        renderGroupMessages();
-      } else if (payload.eventType === 'UPDATE') {
-        const i = allMessagesCache.findIndex(m => m.id === payload.new.id);
-        if (i >= 0) allMessagesCache[i] = payload.new; else allMessagesCache.push(payload.new);
-        renderGroupMessages();
-      }
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'pv_messages' }, payload => {
-      if (payload.eventType === 'INSERT') {
-        const m = payload.new;
-        const isMine = m.sender_id === currentUser.id;
-        const isToMe = m.receiver_id === currentUser.id;
-        if ((isMine || isToMe) && currentPvUser) {
-          const involved = m.sender_id === currentPvUser.id || m.receiver_id === currentPvUser.id;
-          if (involved) {
-            if (!allPvMessages.some(x => x.id === m.id)) allPvMessages.push(m);
-            if (!isMine) playNotificationSound();
-            renderPvMessages();
-          }
-        } else if (isToMe && !isMine) {
-          playNotificationSound();
-        }
-      } else if (payload.eventType === 'DELETE') {
-        allPvMessages = allPvMessages.filter(m => m.id !== payload.old.id);
-        renderPvMessages();
-      } else if (payload.eventType === 'UPDATE') {
-        const i = allPvMessages.findIndex(m => m.id === payload.new.id);
-        if (i >= 0) allPvMessages[i] = payload.new;
-        renderPvMessages();
-      }
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'users' }, payload => {
-      if (payload.eventType === 'INSERT') {
-        if (!allUsersCache.some(u => u.id === payload.new.id)) allUsersCache.push(payload.new);
-      } else if (payload.eventType === 'UPDATE') {
-        const i = allUsersCache.findIndex(u => u.id === payload.new.id);
-        if (i >= 0) allUsersCache[i] = payload.new; else allUsersCache.push(payload.new);
-        if (currentUser && payload.new.id === currentUser.id) {
-          currentUser = { ...currentUser, ...payload.new };
-          const bb = document.getElementById('banned-banner');
-          if (bb) bb.classList.toggle('hidden', !currentUser.is_banned);
-          updateProfileUI();
-        }
-      } else if (payload.eventType === 'DELETE') {
-        allUsersCache = allUsersCache.filter(u => u.id !== payload.old.id);
-      }
-      renderUsersScreen();
-      renderOnlineSidebar();
-      renderOnlineList();
-      updateProfileUI();
-    })
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'seen_messages' }, payload => {
-      if (payload.eventType === 'INSERT') {
-        if (!allSeenCache.some(s => s.id === payload.new.id)) allSeenCache.push(payload.new);
-        renderGroupMessages();
-      } else if (payload.eventType === 'DELETE') {
-        allSeenCache = allSeenCache.filter(s => s.id !== payload.old.id);
-        renderGroupMessages();
-      }
-    })
-    .subscribe();
-}
-
-function unsubscribeAll() {
-  if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
-  if (pvChannel) { sb.removeChannel(pvChannel); pvChannel = null; }
-  if (seenChannel) { sb.removeChannel(seenChannel); seenChannel = null; }
-}
-
-/* ============ EMOJI ============ */
-function buildEmojiPicker() {
-  const grid = document.getElementById('emoji-grid');
-  if (!grid) return;
-  grid.innerHTML = EMOJIS.map(e => '<button class="emoji-item" onclick="pickEmoji(\'' + e + '\')">' + e + '</button>').join('');
-}
-function openEmojiPicker(target) {
-  emojiTarget = target;
-  document.getElementById('emoji-picker').classList.add('active');
-}
-function closeEmojiPicker() { document.getElementById('emoji-picker').classList.remove('active'); }
-function pickEmoji(emoji) {
-  const input = emojiTarget === 'group'
-    ? document.getElementById('msg-input')
-    : document.getElementById('pv-input');
-  if (input) input.value += emoji;
-  closeEmojiPicker();
-}/* ============ GROUP CHAT RENDER ============ */
-function renderGroupMessages() {
-  const container = document.getElementById('messages-container');
-  if (!container) return;
-  if (!allMessagesCache.length) {
-    container.innerHTML = '<div class="empty-state">💬 هنوز پیامی نیست. اولین نفر باش!</div>';
-    return;
-  }
-  container.innerHTML = allMessagesCache.map(m => renderMessageBubble(m, 'group')).join('');
-  container.scrollTop = container.scrollHeight;
-}
-
-function renderMessageBubble(m, type) {
-  const isMine = type === 'group' ? (m.user_id === currentUser.id) : (m.sender_id === currentUser.id);
-  const sender = type === 'group'
-    ? allUsersCache.find(u => u.id === m.user_id)
-    : allUsersCache.find(u => u.id === m.sender_id);
-  const senderName = sender ? sender.display_name : 'کاربر';
-  const senderAvatar = sender ? sender.avatar_url : '';
-  const senderVerified = sender ? sender.is_verified : false;
-  const seen = type === 'group' ? isMessageSeen(m.id, 'group') : (m.is_seen ? true : false);
-  const replyTargetMsg = m.reply_to ? (type === 'group' ? allMessagesCache : allPvMessages).find(x => x.id === m.reply_to) : null;
-  const replySender = replyTargetMsg ? allUsersCache.find(u => u.id === (type === 'group' ? replyTargetMsg.user_id : replyTargetMsg.sender_id)) : null;
-
-  let body = '';
-  if (m.image_url) {
-    body += '<img class="msg-image" src="' + escapeHtml(m.image_url) + '" onclick="openImgViewer(\'' + escapeHtml(m.image_url) + '\')" />';
-  }
-  if (m.text) body += '<div class="msg-text">' + escapeHtml(m.text) + '</div>';
-
-  const replyHtml = replyTargetMsg ? (
-    '<div class="reply-preview">' +
-      '<div class="reply-name">' + escapeHtml(replySender ? replySender.display_name : 'کاربر') + '</div>' +
-      '<div class="reply-text">' + escapeHtml((replyTargetMsg.text || '📷 عکس').slice(0,60)) + '</div>' +
-    '</div>'
-  ) : '';
-
-  const avatarHtml = senderAvatar
-    ? '<div class="msg-avatar" style="background-image:url(' + escapeHtml(senderAvatar) + ')"></div>'
-    : '<div class="msg-avatar">' + getInitial(senderName) + '</div>';
-
-  const actions = isMine
-    ? '<button class="msg-action" onclick="deleteMessage(\'' + type + '\',\'' + m.id + '\')">🗑</button>'
-    : '';
-
-  return (
-    '<div class="msg-row ' + (isMine ? 'mine' : '') + '">' +
-      (isMine ? '' : avatarHtml) +
-      '<div class="msg-bubble ' + (isMine ? 'mine' : '') + '">' +
-        (isMine ? '' : '<div class="msg-sender">' + escapeHtml(senderName) + verifiedBadge(senderVerified) + '</div>') +
-        replyHtml +
-        body +
-        '<div class="msg-meta">' +
-          '<span class="msg-time">' + timeAgo(m.created_at) + '</span>' +
-          (isMine ? '<span class="msg-seen">' + (seen ? '✓✓' : '✓') + '</span>' : '') +
-        '</div>' +
-        '<div class="msg-actions">' +
-          '<button class="msg-action" onclick="setReply(\'' + type + '\',\'' + m.id + '\')">↩</button>' +
-          actions +
-        '</div>' +
-      '</div>' +
-    '</div>'
-  );
-}
-
-function setReply(type, msgId) {
-  replyTarget[type] = msgId;
-  const bar = document.getElementById(type === 'group' ? 'reply-bar' : 'pv-reply-bar');
-  const src = type === 'group' ? allMessagesCache : allPvMessages;
-  const msg = src.find(x => x.id === msgId);
-  if (!msg || !bar) return;
-  const sender = allUsersCache.find(u => u.id === (type === 'group' ? msg.user_id : msg.sender_id));
-  bar.querySelector('.reply-bar-name').textContent = sender ? sender.display_name : 'کاربر';
-  bar.querySelector('.reply-bar-text').textContent = (msg.text || '📷 عکس').slice(0, 60);
-  bar.classList.add('active');
-}
-function clearReply(type) {
-  replyTarget[type] = null;
-  const bar = document.getElementById(type === 'group' ? 'reply-bar' : 'pv-reply-bar');
-  if (bar) bar.classList.remove('active');
-}
-
-async function sendMessage() {
-  const input = document.getElementById('msg-input');
-  const text = input.value.trim();
-  if (!text && !window.__pendingGroupImage) return;
-  if (currentUser.is_banned) { showModal('🚫 مسدود', 'حساب شما مسدود است'); return; }
-  let imageUrl = '';
-  if (window.__pendingGroupImage) {
-    try { imageUrl = await uploadChatImage(window.__pendingGroupImage, currentUser.username); } catch(e) {}
-    window.__pendingGroupImage = null;
-    document.getElementById('img-preview-bar').classList.remove('active');
-  }
-  const payload = {
-    user_id: currentUser.id,
-    text: text,
-    image_url: imageUrl,
-    reply_to: replyTarget.group || null,
-    created_at: new Date().toISOString()
-  };
-  input.value = '';
-  clearReply('group');
-  try {
-    const { error } = await sb.from('messages').insert([payload]);
-    if (error) showModal('❌ خطا', error.message);
-  } catch(e) { showModal('❌ خطا', e.message); }
-}
-
-async function deleteMessage(type, id) {
-  if (!confirm('این پیام حذف شود؟')) return;
-  try {
-    if (type === 'group') await sb.from('messages').delete().eq('id', id);
-    else await sb.from('pv_messages').delete().eq('id', id);
-  } catch(e) {}
-}
-
-function handleGroupImage(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  window.__pendingGroupImage = file;
-  const bar = document.getElementById('img-preview-bar');
-  const reader = new FileReader();
-  reader.onload = e => {
-    bar.querySelector('.img-preview-thumb').style.backgroundImage = 'url(' + e.target.result + ')';
-    bar.classList.add('active');
-  };
-  reader.readAsDataURL(file);
-}
-function cancelGroupImage() {
-  window.__pendingGroupImage = null;
-  document.getElementById('img-preview-bar').classList.remove('active');
-  document.getElementById('group-img-input').value = '';
-}
-
-/* ============ PV CHAT ============ */
-async function openPv(userId) {
-  const user = allUsersCache.find(u => u.id === userId);
-  if (!user) return;
-  if (user.id === currentUser.id) { showModal('ℹ️', 'این خودت هستی!'); return; }
-  currentPvUser = user;
-  document.getElementById('pv-name').innerHTML = escapeHtml(user.display_name) + verifiedBadge(user.is_verified);
-  const av = document.getElementById('pv-avatar');
-  if (user.avatar_url) { av.style.backgroundImage = 'url(' + user.avatar_url + ')'; av.textContent = ''; }
-  else { av.textContent = getInitial(user.display_name); av.style.backgroundImage = ''; }
-  document.getElementById('pv-online').textContent = isOnline(user) ? 'آنلاین' : 'آخرین بازدید ' + timeAgo(user.last_seen);
-  document.getElementById('screen-pv').classList.add('active');
-  await loadPvMessages(user.id);
-}
-function closePv() {
-  document.getElementById('screen-pv').classList.remove('active');
-  currentPvUser = null;
-  allPvMessages = [];
-}
-function renderPvMessages() {
-  const container = document.getElementById('pv-messages');
-  if (!container) return;
-  if (!allPvMessages.length) {
-    container.innerHTML = '<div class="empty-state">شروع گفتگو 👋</div>';
-    return;
-  }
-  container.innerHTML = allPvMessages.map(m => renderMessageBubble(m, 'pv')).join('');
-  container.scrollTop = container.scrollHeight;
-}
-async function sendPvMessage() {
-  if (!currentPvUser) return;
-  const input = document.getElementById('pv-input');
-  const text = input.value.trim();
-  if (!text && !window.__pendingPvImage) return;
-  if (currentUser.is_banned) { showModal('🚫 مسدود', 'حساب شما مسدود است'); return; }
-  let imageUrl = '';
-  if (window.__pendingPvImage) {
-    try { imageUrl = await uploadChatImage(window.__pendingPvImage, currentUser.username); } catch(e) {}
-    window.__pendingPvImage = null;
-    document.getElementById('pv-img-preview').classList.remove('active');
-  }
-  const payload = {
-    sender_id: currentUser.id,
-    receiver_id: currentPvUser.id,
-    text: text,
-    image_url: imageUrl,
-    reply_to: replyTarget.pv || null,
-    created_at: new Date().toISOString(),
-    is_seen: false
-  };
-  input.value = '';
-  clearReply('pv');
-  try {
-    const { error } = await sb.from('pv_messages').insert([payload]);
-    if (error) showModal('❌ خطا', error.message);
-  } catch(e) {}
-}
-function handlePvImage(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  window.__pendingPvImage = file;
-  const bar = document.getElementById('pv-img-preview');
-  const reader = new FileReader();
-  reader.onload = e => {
-    bar.querySelector('.img-preview-thumb').style.backgroundImage = 'url(' + e.target.result + ')';
-    bar.classList.add('active');
-  };
-  reader.readAsDataURL(file);
-}
-function cancelPvImage() {
-  window.__pendingPvImage = null;
-  document.getElementById('pv-img-preview').classList.remove('active');
-  document.getElementById('pv-img-input').value = '';
-}/* ============ USERS SCREEN ============ */
-function renderUsersScreen() {
-  const list = document.getElementById('users-list');
-  if (!list) return;
-  const q = (document.getElementById('user-search') || {}).value || '';
-  const term = q.trim().toLowerCase();
-  const others = allUsersCache.filter(u => u.id !== currentUser.id);
-  const filtered = term
-    ? others.filter(u => u.username.toLowerCase().includes(term) || (u.display_name||'').toLowerCase().includes(term))
-    : others;
-  if (!filtered.length) { list.innerHTML = '<div class="empty-state">کاربری پیدا نشد</div>'; return; }
-  list.innerHTML = filtered.map(u => renderUserRow(u)).join('');
-}
-function renderUserRow(u) {
-  const av = u.avatar_url
-    ? '<div class="user-avatar" style="background-image:url(' + escapeHtml(u.avatar_url) + ')"></div>'
-    : '<div class="user-avatar">' + getInitial(u.display_name) + '</div>';
-  const online = isOnline(u) ? '<span class="online-dot"></span>' : '';
-  return (
-    '<div class="user-row" onclick="openPv(\'' + u.id + '\')">' +
-      av +
-      '<div class="user-info">' +
-        '<div class="user-name">' + escapeHtml(u.display_name) + verifiedBadge(u.is_verified) + online + '</div>' +
-        '<div class="user-sub">@' + escapeHtml(u.username) + '</div>' +
-      '</div>' +
-      '<div class="user-arrow">‹</div>' +
-    '</div>'
-  );
-}
-function renderOnlineSidebar() {
-  const el = document.getElementById('sidebar-users');
-  if (!el) return;
-  const others = allUsersCache.filter(u => u.id !== currentUser.id);
-  const sorted = others.sort((a, b) => (isOnline(b) ? 1 : 0) - (isOnline(a) ? 1 : 0));
-  if (!sorted.length) {
-    el.innerHTML = '<div class="empty-state" style="padding:20px;font-size:12px">کاربری نیست</div>';
-    return;
-  }
-  el.innerHTML = sorted.map(u => {
-    const online = isOnline(u);
-    const av = u.avatar_url
-      ? '<div class="sidebar-user-avatar" style="background-image:url(' + escapeHtml(u.avatar_url) + ')">' + (online ? '<span class="online-dot"></span>' : '') + '</div>'
-      : '<div class="sidebar-user-avatar">' + getInitial(u.display_name) + (online ? '<span class="online-dot"></span>' : '') + '</div>';
-    return (
-      '<div class="sidebar-user">' +
-        av +
-        '<div class="sidebar-user-info">' +
-          '<div class="sidebar-user-name">' + escapeHtml(u.display_name) + verifiedBadge(u.is_verified) + '</div>' +
-          '<div class="sidebar-user-status ' + (online ? '' : 'off') + '">' + (online ? 'آنلاین' : 'آفلاین') + '</div>' +
-        '</div>' +
-        '<button class="pv-btn" onclick="event.stopPropagation();openPv(\'' + u.id + '\')">چت خصوصی</button>' +
-      '</div>'
-    );
-  }).join('');
-}
-function renderOnlineList() {
-  const el = document.getElementById('online-count');
-  if (!el) return;
-  const count = allUsersCache.filter(u => isOnline(u)).length;
-  el.textContent = count;
-}
-function searchUsers() { renderUsersScreen(); }
-
-/* ============ PROFILE EDIT ============ */
-function handleProfileAvatarSelect(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  profileAvatarFile = file;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const prev = document.getElementById('profile-big-avatar');
-    prev.style.backgroundImage = 'url(' + e.target.result + ')';
-    prev.textContent = '';
-  };
-  reader.readAsDataURL(file);
-}
-async function saveProfile() {
-  const name = document.getElementById('edit-name').value.trim();
-  const bio = document.getElementById('edit-bio').value.trim();
-  if (name.length < 2) { showModal('❌ خطا', 'نام کوتاه است'); return; }
-  let avatarUrl = currentUser.avatar_url || '';
-  if (profileAvatarFile) {
-    try { avatarUrl = await uploadAvatar(profileAvatarFile, currentUser.username + '_p'); } catch(e) {}
-    profileAvatarFile = null;
-  }
-  try {
-    const { error } = await sb.from('users').update({
-      display_name: name, bio: bio, avatar_url: avatarUrl
-    }).eq('id', currentUser.id);
-    if (error) { showModal('❌ خطا', error.message); return; }
-    currentUser.display_name = name;
-    currentUser.bio = bio;
-    currentUser.avatar_url = avatarUrl;
-    updateProfileUI();
-    showModal('✅', 'پروفایل ذخیره شد');
-  } catch(e) { showModal('❌ خطا', e.message); }
-}
-function openEditProfile() {
-  document.getElementById('edit-name').value = currentUser.display_name || '';
-  document.getElementById('edit-bio').value = currentUser.bio || '';
-  document.getElementById('screen-edit-profile').classList.add('active');
-}
-function closeEditProfile() { document.getElementById('screen-edit-profile').classList.remove('active'); }
-
-/* ============ REPORTING SYSTEM (Updated) ============ */
-function openReportModal(userId = null) {
-  reportTargetUser = userId;
-  const modalText = document.getElementById('report-modal-text');
-  
-  if (userId) {
-    const target = allUsersCache.find(u => u.id === userId);
-    modalText.textContent = target ? `گزارش کاربر "${target.display_name}"` : 'دلیل گزارش را وارد کن';
-  } else {
-    modalText.textContent = 'گزارش کلی برنامه (دلیل را وارد کن)';
-  }
-  
-  document.getElementById('report-reason').value = '';
-  document.getElementById('report-modal').classList.add('active');
-}
-
-async function submitReport() {
-  const reason = document.getElementById('report-reason').value.trim();
-  if (!reason) { showModal('❌', 'دلیل را وارد کن'); return; }
-  try {
-    await sb.from('reports').insert([{ 
-        reporter_id: currentUser.id, 
-        reported_user_id: reportTargetUser, // ارسال آیدی کسی که گزارش شده
-        reason: reason, 
-        created_at: new Date().toISOString() 
-    }]);
-    document.getElementById('report-reason').value = '';
-    closeModal('report-modal');
-    showModal('✅', 'گزارش با موفقیت ثبت شد و توسط مدیریت بررسی خواهد شد.');
-  } catch(e) { showModal('❌', e.message); }
-}/* ============ SAVED ACCOUNTS UI ============ */
-function renderSavedAccounts() {
-  const wrap = document.getElementById('saved-accounts');
-  if (!wrap) return;
-  const accounts = getSavedAccounts();
-  if (!accounts.length) { wrap.innerHTML = ''; return; }
-  wrap.innerHTML = accounts.map(a => (
-    '<div class="saved-acc" onclick="quickLogin(\'' + escapeHtml(a.username) + '\')">' +
-      '<div class="saved-acc-avatar">' + getInitial(a.display_name) + '</div>' +
-      '<div class="saved-acc-name">' + escapeHtml(a.display_name) + '</div>' +
-      '<button class="saved-acc-remove" onclick="event.stopPropagation();removeSaved(\'' + escapeHtml(a.username) + '\')">×</button>' +
-    '</div>'
-  )).join('');
-}
-
-function quickLogin(username) {
-  const acc = getSavedAccounts().find(a => a.username === username);
-  if (!acc) return;
-  document.getElementById('login-username').value = acc.username;
-  document.getElementById('login-password').value = acc.password;
-  switchAuthTab('login');
-}
-
-function removeSaved(username) {
-  removeAccount(username);
-  renderSavedAccounts();
-}
-
-/* ============ LOGOUT ============ */
-function doLogout() {
-  if (!confirm('از حساب خارج می‌شوی؟')) return;
-  unsubscribeAll();
-  currentUser = null;
-  localStorage.removeItem('savedUserSession');
-  allUsersCache = []; allMessagesCache = []; allPvMessages = []; allSeenCache = [];
-  document.getElementById('screen-pv').classList.remove('active');
-  document.getElementById('screen-edit-profile').classList.remove('active');
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('screen-auth').classList.remove('hidden');
-  renderSavedAccounts();
-}
-
-/* ============ INIT ============ */
-window.addEventListener('DOMContentLoaded', () => {
-  const savedUser = localStorage.getItem('savedUserSession');
-if (savedUser) {
-    currentUser = JSON.parse(savedUser);
-    enterApp();
-}
-  renderSavedAccounts();
-  buildEmojiPicker();
-
-  const input = document.getElementById('msg-input');
-  if (input) input.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
-
-  const pvInput = document.getElementById('pv-input');
-  if (pvInput) pvInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendPvMessage(); });
-
-  document.addEventListener('click', e => {
-    const picker = document.getElementById('emoji-picker');
-    if (picker && picker.classList.contains('active')) {
-      const inside = picker.contains(e.target);
-      const trigger = e.target.closest('[onclick*="openEmojiPicker"]');
-      if (!inside && !trigger) closeEmojiPicker();
-    }
-  });
-});
-</script>
-  <!-- پنجره پشتیبانی -->
-<div id="supportModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
-    <div style="background: #16162e; border: 1px solid rgba(124, 92, 255, 0.3); border-radius: 24px; padding: 30px; width: 100%; max-width: 380px; text-align: center; position: relative; font-family: 'Vazirmatn', sans-serif;">
-        
-        <button onclick="closeSupportModal()" style="position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer;">✖</button>
-        
-        <div style="font-size: 50px; margin-bottom: 10px;">🎧</div>
-        <h2 style="color: #fff; margin-bottom: 20px; font-size: 22px;">پشتیبانی</h2>
-      
-        <a href="https://t.me/Mohamad55954" target="_blank" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #7c5cff, #4f8cff); color: #fff; text-decoration: none; padding: 15px; border-radius: 15px; font-weight: bold;">
-            پشتیبانی در تلگرام
-        </a>
-    </div>
-</div>
-
-<script>
-    function openSupportModal() {
-        document.getElementById('supportModal').style.display = 'flex';
-    }
-    function closeSupportModal() {
-        document.getElementById('supportModal').style.display = 'none';
-    }
-    window.onclick = function(event) {
-        var modal = document.getElementById('supportModal');
-        if (event.target == modal) { modal.style.display = "none"; }
-    }
-</script>
-  <script>
-    let deferredPrompt;
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-    });
-
-    function installApp() {
-        if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    console.log('User installed the app');
-                }
-                deferredPrompt = null;
-            });
-        } else {
-            alert("برای نصب برنامه، از منوی مرورگر گوشی خود (سه نقطه) گزینه 'Add to Home Screen' یا 'نصب برنامه' را انتخاب کنید.");
-        }
-    }
-  </script>
-  <script>
-    window.addEventListener('load', () => {
-        // ۱. اگر قبلا با لوکال استوریج لاگین کرده، تبدیلش کن به کوکی
-        const localUser = localStorage.getItem('savedUserSession');
-        if (localUser && !document.cookie.includes('savedUserSession=')) {
-            const userData = JSON.parse(localUser);
-            document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(userData)) + "; max-age=31536000; path=/";
-        }
-
-        // ۲. چک کردن کوکی موقع باز شدن سایت (ورود خودکار)
-        const savedUserCookie = document.cookie.split('; ').find(row => row.startsWith('savedUserSession='));
-        if (savedUserCookie) {
-            const savedData = JSON.parse(decodeURIComponent(savedUserCookie.split('=')[1]));
-            if (typeof currentUser !== 'undefined' && !currentUser) {
-                currentUser = savedData;
-                if (typeof enterApp === 'function') enterApp();
-            }
-        }
-
-        // ۳. ذخیره کوکی موقع لاگین و ثبت‌نام
-        if (typeof doLogin === 'function') {
-            const originalLogin = doLogin;
-            doLogin = async function() {
-                await originalLogin();
-                if (currentUser) document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(currentUser)) + "; max-age=31536000; path=/";
-            };
-        }
-        if (typeof doSignup === 'function') {
-            const originalSignup = doSignup;
-            doSignup = async function() {
-                await originalSignup();
-                if (currentUser) document.cookie = "savedUserSession=" + encodeURIComponent(JSON.stringify(currentUser)) + "; max-age=31536000; path=/";
-            };
-        }
-
-        // ۴. پاک کردن کوکی موقع خروج
-        if (typeof doLogout === 'function') {
-            const originalLogout = doLogout;
-            doLogout = function() {
-                originalLogout();
-                document.cookie = "savedUserSession=; max-age=0; path=/";
-            };
-        }
-    });
-  </script>
-  <script>
-    // اجرای فوری کد بدون نیاز به منتظر موندن
-    (function() {
-        const downloadBox = document.getElementById('bazaar-download-box');
-        if (!downloadBox) return;
-
-        const ua = navigator.userAgent.toLowerCase();
-        // چک کردن اینکه آیا کاربر داخل برنامه (وب‌ویو) هست یا نه
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        const isWebView = ua.includes('wv') || ua.includes('webtoapk') || ua.includes('appmint');
-        const isAppMint = typeof window.AppMint !== 'undefined';
-
-        if (isStandalone || isWebView || isAppMint) {
-            // اگر داخل برنامه بود: دکمه رو مخفی کن
-            downloadBox.style.display = 'none';
-        } else {
-            // اگر داخل مرورگر (گوگل) بود: دکمه رو نشون بده
-            downloadBox.style.display = 'block';
-        }
-    })();
-</script>
-  <script>
-    window.addEventListener('load', () => {
-        // ۱. بازنویسی تابع ذخیره اکانت
-        window.saveAccount = function(username, password, display_name, avatar_url) {
-            let accounts = window.getSavedAccounts ? window.getSavedAccounts() : [];
-            accounts = accounts.filter(a => a.username !== username);
-            accounts.push({ username, password, display_name, avatar_url });
-            // ذخیره در کوکی به جای لوکال استوریج
-            document.cookie = "savedAccounts=" + encodeURIComponent(JSON.stringify(accounts)) + "; max-age=31536000; path=/";
-        };
-
-        // ۲. بازنویسی تابع خواندن اکانت‌ها
-        window.getSavedAccounts = function() {
-            const cookieValue = document.cookie.split('; ').find(row => row.startsWith('savedAccounts='));
-            if (cookieValue) {
-                try {
-                    return JSON.parse(decodeURIComponent(cookieValue.split('=')[1]));
-                } catch(e) { return []; }
-            }
-            return [];
-        };
-
-        // ۳. رندر کردن دوباره لیست اکانت‌ها موقع باز شدن سایت
-        if (typeof renderSavedAccounts === 'function') {
-            renderSavedAccounts();
-        }
-    });
-</script>
 </body>
 </html>
